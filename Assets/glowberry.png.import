@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://65djp8ncgj51"
-path="res://.godot/imported/glowberry3.png-2448c8a53a3ca12d4751e29ce28164c9.ctex"
+uid="uid://bfe7lucq5ugxw"
+path="res://.godot/imported/glowberry.png-dfe985030d5928ff542aed277ae54ca0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/glowberry3.png"
-dest_files=["res://.godot/imported/glowberry3.png-2448c8a53a3ca12d4751e29ce28164c9.ctex"]
+source_file="res://Assets/glowberry.png"
+dest_files=["res://.godot/imported/glowberry.png-dfe985030d5928ff542aed277ae54ca0.ctex"]
 
 [params]
 

@@ -1,24 +1,16 @@
 [gd_scene format=3 uid="uid://dxlf6to6c34dx"]
 
-[ext_resource type="Texture2D" uid="uid://dxibidxy1yuid" path="res://Assets/glowberry1.png" id="1_pp5k3"]
-[ext_resource type="Texture2D" uid="uid://cvgltx5kvqf6n" path="res://Assets/glowberry2.png" id="2_5l1d1"]
-[ext_resource type="Texture2D" uid="uid://65djp8ncgj51" path="res://Assets/glowberry3.png" id="3_yq766"]
+[ext_resource type="Texture2D" uid="uid://bfe7lucq5ugxw" path="res://Assets/glowberry.png" id="1_54th5"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_hxglt"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gxqj"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_pp5k3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_5l1d1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_yq766")
+"texture": ExtResource("1_54th5")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 4.0
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hxglt"]
@@ -37,9 +29,7 @@ fill_to = Vector2(0.46041057, 0)
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=958258320]
 position = Vector2(121.5, 93.5)
 scale = Vector2(1.3437499, 1.2812498)
-sprite_frames = SubResource("SpriteFrames_hxglt")
-autoplay = "default"
-frame_progress = 0.7135143
+sprite_frames = SubResource("SpriteFrames_4gxqj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1984283597]
 position = Vector2(121, 92)
