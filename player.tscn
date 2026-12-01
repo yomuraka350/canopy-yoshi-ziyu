@@ -17,10 +17,6 @@ region = Rect2(0, 0, 48, 32)
 atlas = ExtResource("2_dw050")
 region = Rect2(48, 0, 48, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
-atlas = ExtResource("2_dw050")
-region = Rect2(96, 0, 48, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
 atlas = ExtResource("2_dw050")
 region = Rect2(144, 0, 48, 32)
@@ -53,29 +49,6 @@ region = Rect2(144, 32, 48, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b26j0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n7ghd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nvl01")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ivps1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_urp6f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bwjto")
-}],
-"loop": 0,
-"name": &"attack",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("1_2hs0m")
 }, {
 "duration": 1.0,
@@ -95,6 +68,26 @@ animations = [{
 }],
 "loop": 1,
 "name": &"movement",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
+}],
+"loop": 0,
+"name": &"slam",
 "speed": 12.0
 }, {
 "frames": [{
@@ -124,7 +117,9 @@ script = ExtResource("1_pbfsw")
 texture_filter = 1
 scale = Vector2(2.46875, 2.46875)
 sprite_frames = SubResource("SpriteFrames_acn8e")
-animation = &"movement"
+animation = &"slam"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=672982334]
 shape = SubResource("RectangleShape2D_3dogw")

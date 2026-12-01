@@ -4,7 +4,8 @@ extends CharacterBody2D
 @export var acceleration := 8.0
 @export var slam_velocity := -600.0
 
-var attacking = false
+var attacking := false
+var spinning := false
 
 func _ready():
 	pass
@@ -12,6 +13,7 @@ func _ready():
 func _physics_process(delta):
 	get_input()
 	apply_gravity(delta)
+	animate()
 
 func get_input():
 	var direction := Input.get_axis("move_left", "move_right")
@@ -27,11 +29,35 @@ func get_input():
 	
 	velocity.x = clamp(velocity.x, -speed, speed)
 	
-	if Input.is_action_just_pressed("attack") && is_on_floor():
-		velocity.y += slam_velocity
+	if Input.is_action_just_pressed("attack") && is_on_floor() && !attacking:
+		slam()
 	
 	move_and_slide()
 	
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
+func animate():
+	if velocity.x > 0:
+		$AnimatedSprite2D.flip_h = false
+	elif velocity.x < 0:
+		$AnimatedSprite2D.flip_h = true
+		
+	if is_on_floor() && !attacking:
+		if spinning == true:
+			spinning = false
+			
+		var direction := Input.get_axis("move_left", "move_right")
+		if direction:
+			$AnimatedSprite2D.play("movement")
+		
+func slam():
+	attacking = true
+	$AnimatedSprite2D.play("slam")
+	await get_tree().create_timer(2.0/12.0).timeout
+	velocity.y += slam_velocity
+	await $AnimatedSprite2D.animation_finished # Might cause issues
+	$AnimatedSprite2D.play("spin")
+	spinning = true
+	attacking = false
