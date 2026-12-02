@@ -4,8 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://bakm13vxpyweq" path="res://Assets/ant enemy1.png" id="1_d8veo"]
 [ext_resource type="Texture2D" uid="uid://h0uqw1ulrgg6" path="res://Assets/ant enemy2.png" id="2_be7jx"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_be7jx"]
+atlas = ExtResource("1_d8veo")
+region = Rect2(0, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_hxglt"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_be7jx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_d8veo")
@@ -14,44 +26,25 @@ animations = [{
 "texture": ExtResource("2_be7jx")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
-size = Vector2(18.947365, 14.923077)
+size = Vector2(18, 13)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_hxglt"]
-radius = 89.29709
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_xuycy"]
-radius = 9.734136
-
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1078666030]
-position = Vector2(55, 41.5)
-scale = Vector2(2.375, 2.03125)
+[node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_be7jx")
+patrol_speed = null
+patrol_distance = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
+texture_filter = 1
+position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
-frame_progress = 0.14608349
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297626906]
-position = Vector2(0, 2.138462)
+position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_xuycy")
-
-[node name="DetectionArea" type="Area2D" parent="." unique_id=1948434215]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=59748729]
-position = Vector2(0, 1.2307693)
-shape = SubResource("CircleShape2D_hxglt")
-
-[node name="AttackArea" type="Area2D" parent="." unique_id=1648647609]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1072651220]
-position = Vector2(-0.84210527, 0.24615385)
-shape = SubResource("CircleShape2D_xuycy")

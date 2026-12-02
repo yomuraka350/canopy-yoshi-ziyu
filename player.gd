@@ -1,30 +1,32 @@
 extends CharacterBody2D
 
-@export var speed := 200.0
-@export var acceleration := 8.0
-@export var slam_velocity := -600.0
+## TODO Fine tune movement, now with delta
+
+@export var speed := 160.0
+@export var acceleration := 8.0 # Higher values make you tankier
+@export var slam_velocity := -400.0
 
 var attacking := false
 var spinning := false
 
 func _ready():
-	pass
+	$AnimatedSprite2D.play("default")
 
 func _physics_process(delta):
-	get_input()
+	get_input(delta)
 	apply_gravity(delta)
 	animate()
 
-func get_input():
+func get_input(delta : float):
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
-		velocity.x += direction * speed / acceleration
+		velocity.x += direction * speed / acceleration * delta
 	else:
 		if velocity.x < 0:
-			velocity.x += speed / acceleration
+			velocity.x += speed / acceleration * delta
 			velocity.x = clamp(velocity.x, -speed, 0)
 		elif velocity.x > 0:
-			velocity.x -= speed / acceleration
+			velocity.x -= speed / acceleration * delta
 			velocity.x = clamp(velocity.x, 0, speed)
 	
 	velocity.x = clamp(velocity.x, -speed, speed)
@@ -50,7 +52,9 @@ func animate():
 			
 		var direction := Input.get_axis("move_left", "move_right")
 		if direction:
-			$AnimatedSprite2D.play("movement")
+			$AnimatedSprite2D.play("walk")
+		else:
+			$AnimatedSprite2D.play("default")
 		
 func slam():
 	attacking = true
@@ -61,3 +65,6 @@ func slam():
 	$AnimatedSprite2D.play("spin")
 	spinning = true
 	attacking = false
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
