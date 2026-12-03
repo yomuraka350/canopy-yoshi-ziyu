@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cou44f1lk72u6"
-path="res://.godot/imported/tongue attack9.png-eb821ae24ef448599cc11ebd76a3941b.ctex"
+uid="uid://kq80pmavrxd5"
+path="res://.godot/imported/tongue attack3.png-8a616c5b0fc7010974170beea9eae6a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tongue attack9.png"
-dest_files=["res://.godot/imported/tongue attack9.png-eb821ae24ef448599cc11ebd76a3941b.ctex"]
+source_file="res://Assets/Unused/Frog Attack (Old)/tongue attack3.png"
+dest_files=["res://.godot/imported/tongue attack3.png-8a616c5b0fc7010974170beea9eae6a1.ctex"]
 
 [params]
 

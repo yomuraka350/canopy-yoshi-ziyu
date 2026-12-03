@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7ysumax6ls3f"
-path="res://.godot/imported/frogpng3.png-1d9909a3a32f8ecaa9a76bb1f2d3d41f.ctex"
+uid="uid://dg78wtt5r4sc5"
+path="res://.godot/imported/frog-walk-Sheet.png-238d0f4405f4e0ddf9b8ecb8b085a8fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/frogpng3.png"
-dest_files=["res://.godot/imported/frogpng3.png-1d9909a3a32f8ecaa9a76bb1f2d3d41f.ctex"]
+source_file="res://Assets/Frog/frog-walk-Sheet.png"
+dest_files=["res://.godot/imported/frog-walk-Sheet.png-238d0f4405f4e0ddf9b8ecb8b085a8fa.ctex"]
 
 [params]
 

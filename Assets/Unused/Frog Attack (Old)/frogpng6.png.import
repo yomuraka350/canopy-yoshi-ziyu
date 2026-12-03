@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0ytx8as1db8i"
-path="res://.godot/imported/frogpng1.png-8fc4c63e3610068d4a67a8a2ad980124.ctex"
+uid="uid://ckgeuey00646k"
+path="res://.godot/imported/frogpng6.png-5275341081c0c3dcc2da5d5c01ddd113.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/frogpng1.png"
-dest_files=["res://.godot/imported/frogpng1.png-8fc4c63e3610068d4a67a8a2ad980124.ctex"]
+source_file="res://Assets/Unused/Frog Attack (Old)/frogpng6.png"
+dest_files=["res://.godot/imported/frogpng6.png-5275341081c0c3dcc2da5d5c01ddd113.ctex"]
 
 [params]
 
