@@ -84,9 +84,7 @@ script = ExtResource("1_pbfsw")
 texture_filter = 1
 scale = Vector2(2.46875, 2.46875)
 sprite_frames = SubResource("SpriteFrames_acn8e")
-animation = &"movement"
-frame = 1
-frame_progress = 0.39722088
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=672982334]
 shape = SubResource("RectangleShape2D_3dogw")
