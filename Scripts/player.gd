@@ -1,10 +1,12 @@
 extends CharacterBody2D
+class_name Player
 
 ## TODO Fine tune movement, now with delta
 
-@export var speed := 160.0
-@export var acceleration := 8.0 # Higher values make you tankier
+@export var speed := 128.0
+@export var acceleration := .125 # Higher values make you tankier
 @export var slam_velocity := -400.0
+var hp := 3
 
 var attacking := false
 var spinning := false
@@ -16,6 +18,7 @@ func _physics_process(delta):
 	get_input(delta)
 	apply_gravity(delta)
 	animate()
+	move_and_slide()
 
 func get_input(delta : float):
 	var direction := Input.get_axis("move_left", "move_right")
@@ -34,17 +37,16 @@ func get_input(delta : float):
 	if Input.is_action_just_pressed("attack") && is_on_floor() && !attacking:
 		slam()
 	
-	move_and_slide()
-	
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
 func animate():
-	if velocity.x > 0:
-		$AnimatedSprite2D.flip_h = false
-	elif velocity.x < 0:
-		$AnimatedSprite2D.flip_h = true
+	if !attacking:
+		if velocity.x > 0:
+			$AnimatedSprite2D.flip_h = false
+		elif velocity.x < 0:
+			$AnimatedSprite2D.flip_h = true
 		
 	if is_on_floor() && !attacking:
 		if spinning == true:

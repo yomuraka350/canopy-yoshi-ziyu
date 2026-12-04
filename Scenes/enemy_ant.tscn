@@ -30,12 +30,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8a5r"]
 size = Vector2(18, 13)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
-collision_layer = 2
-collision_mask = 0
 script = ExtResource("1_be7jx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
@@ -43,6 +41,6 @@ texture_filter = 1
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297626906]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582221528]
 position = Vector2(0, -6.5)
-shape = SubResource("RectangleShape2D_xuycy")
+shape = SubResource("RectangleShape2D_t8a5r")

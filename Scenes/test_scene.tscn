@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://cavk25aofo3fe"]
 
-[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="1_3dogw"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="1_3dogw"]
 [ext_resource type="Texture2D" uid="uid://6f1ap027wywy" path="res://Assets/tileset-tree.png" id="2_r5l72"]
+[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="3_50ct6"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t8a5r"]
 
@@ -77,9 +78,12 @@ position = Vector2(589, 602)
 shape = SubResource("WorldBoundaryShape2D_t8a5r")
 
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("1_3dogw")]
-position = Vector2(409, 418)
+position = Vector2(359, 385)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=584977846]
 position = Vector2(589, 552)
 tile_map_data = PackedByteArray("AAABAAAAAAAIAAIAAAAAAAAAAAAIAAIAAAD//wAAAAAIAAIAAAD+/wAAAAAIAAIAAAD9/wAAAAAIAAIAAAD8/wAAAAAIAAIAAAD7/wAAAAAIAAIAAAD6/wAAAAAFAAIAAAD7/wEAAAAGAAMAAAD8/wEAAAAIAAMAAAD9/wEAAAAIAAMAAAD+/wEAAAAIAAMAAAD//wEAAAAIAAMAAAD//wIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAMAAAAIAAMAAAD//wMAAAAIAAMAAAD+/wMAAAAIAAAAAAD9/wIAAAAIAAMAAAAAAAEAAAAIAAMAAAABAAEAAAAIAAAAAAABAAIAAAAIAAAAAAD+/wIAAAAIAAMAAAD8/wIAAAAJAAAAAAD8/wMAAAAIAAMAAAD9/wMAAAAIAAAAAAABAAMAAAAIAAMAAAA=")
 tile_set = SubResource("TileSet_t8a5r")
+
+[node name="Enemy Ant" parent="." unique_id=1078666030 instance=ExtResource("3_50ct6")]
+position = Vector2(324, 381)

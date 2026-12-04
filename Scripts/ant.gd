@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Enemy
 
 @export var speed = 40.0       # Patrol speed
 @export var acceleration := 8.0
@@ -10,7 +11,9 @@ func _ready():
 	pass
 
 func _physics_process(delta):
-	patrol(delta)
+	#patrol(delta)
+	apply_gravity(delta)
+	move_and_slide()
 	
 func patrol(delta : float):
 	var direction := 1
@@ -25,6 +28,10 @@ func patrol(delta : float):
 			velocity.x = clamp(velocity.x, 0, speed)
 	
 	velocity.x = clamp(velocity.x, -speed, speed)
+
+func apply_gravity(delta : float):
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 
 func attack():
 	pass
