@@ -200,6 +200,7 @@ position = Vector2(14, -3)
 shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="Sprite2D" type="Sprite2D" parent="Attack Area" unique_id=2068232789]
+visible = false
 position = Vector2(14.000001, -3)
 scale = Vector2(0.1400304, 0.03684086)
 texture = ExtResource("4_vgqql")
