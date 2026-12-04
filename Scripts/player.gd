@@ -67,7 +67,9 @@ func slam():
 		$"Attack Area".scale.x = 1
 	attacking = true
 	$AnimatedSprite2D.play("slam")
+	$"Attack Area".monitoring = true
 	await get_tree().create_timer(2.0/12.0).timeout
+	$"Attack Area".monitoring = false
 	velocity.y += slam_velocity
 	await $AnimatedSprite2D.animation_finished # Might cause issues
 	$AnimatedSprite2D.play("spin")
