@@ -31,5 +31,3 @@ func attack():
 	
 func animate():
 	pass
-	
-func 
