@@ -68,3 +68,20 @@ func slam():
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
+	
+@onready var glow_light: PointLight2D = $GlowLight
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+var glow_tween: Tween
+
+const GLOW_DURATION := 20.0
+const GLOW_ENERGY := 1.6
+
+func eat_glowberry():
+	if glow_tween:
+		glow_tween.kill()
+	glow_tween = create_tween().set_parallel(true)
+	glow_tween.tween_property(glow_light, "energy", GLOW_ENERGY, 0.5)
+	glow_tween.tween_property(sprite, "modulate", Color(1.8, 1.8, 1.4), 0.5)
+	glow_tween.chain().tween_interval(GLOW_DURATION)
+	glow_tween.chain().tween_property(glow_light, "energy", 0.0, 2.0)
+	glow_tween.parallel().tween_property(sprite, "modulate", Color.WHITE, 2.0)

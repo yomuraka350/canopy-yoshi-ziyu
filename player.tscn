@@ -145,10 +145,12 @@ size = Vector2(20, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(22, 6)
 
-[sub_resource type="Gradient" id="Gradient_i3pqv"]
+[sub_resource type="Gradient" id="Gradient_pp5k3"]
+offsets = PackedFloat32Array(0, 0.45588234, 0.99509805)
+colors = PackedColorArray(1, 1, 1, 1, 0.4778325, 0.4778325, 0.4778325, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
-gradient = SubResource("Gradient_i3pqv")
+gradient = SubResource("Gradient_pp5k3")
 width = 200
 height = 200
 fill = 1
@@ -187,6 +189,7 @@ position_smoothing_speed = 12.0
 position = Vector2(3, -6.999999)
 scale = Vector2(3.3105469, 3.441406)
 color = Color(1, 1, 0.61960787, 1)
+energy = 0.0
 texture = SubResource("GradientTexture2D_hxglt")
 
 [connection signal="body_entered" from="Attack Hitbox" to="." method="_on_attack_hitbox_body_entered"]
