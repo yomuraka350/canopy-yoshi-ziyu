@@ -34,6 +34,8 @@ animations = [{
 size = Vector2(18, 13)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_be7jx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
@@ -41,6 +43,18 @@ texture_filter = 1
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582221528]
+[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=1582221528]
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_t8a5r")
+
+[node name="Patrol Pause" type="Timer" parent="." unique_id=45032816]
+one_shot = true
+
+[node name="Attack Area" type="Area2D" parent="." unique_id=55028569]
+position = Vector2(0, -6.5)
+
+[node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=494486729]
+shape = SubResource("RectangleShape2D_t8a5r")
+
+[connection signal="timeout" from="Patrol Pause" to="." method="_on_patrol_pause_timeout"]
+[connection signal="body_entered" from="Attack Area" to="." method="_on_attack_area_body_entered"]
