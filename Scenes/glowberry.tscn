@@ -7,7 +7,7 @@
 light_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
-radius = 17.0
+radius = 12.0415945
 
 [sub_resource type="Gradient" id="Gradient_otbjo"]
 offsets = PackedFloat32Array(0, 0.41666666, 0.5441176, 1)
@@ -30,9 +30,10 @@ texture = ExtResource("1_54th5")
 material = SubResource("CanvasItemMaterial_hxglt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467760252]
-position = Vector2(1, -1)
+position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_i3pqv")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=30209705]
+position = Vector2(0, 3)
 color = Color(0.99215686, 0.69411767, 0.25490198, 1)
 texture = SubResource("GradientTexture2D_xuycy")

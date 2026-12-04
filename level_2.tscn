@@ -236,6 +236,7 @@ shape = SubResource("WorldBoundaryShape2D_hxglt")
 
 [node name="Portal" parent="." unique_id=654815443 groups=["player"] instance=ExtResource("3_1y8me")]
 position = Vector2(464, -336)
+next_scene = "uid://3cdiqastrvuh"
 
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("3_n7ypv")]
 position = Vector2(80, 649)
