@@ -55,6 +55,7 @@ func animate():
 #Plays death animation and deletes self
 func die():
 	print("Enemy died")	## TODO: Implement this
+	queue_free()
 
 # Pauses and switches patrol directions
 func _on_patrol_pause_timeout() -> void:
