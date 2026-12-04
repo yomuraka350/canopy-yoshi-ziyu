@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpq0sh5uw55q7"]
 
-[ext_resource type="Script" uid="uid://ob1b2jbatp14" path="res://Scripts/ant.gd" id="1_be7jx"]
+[ext_resource type="Script" uid="uid://ob1b2jbatp14" path="res://ant.gd" id="1_be7jx"]
 [ext_resource type="Texture2D" uid="uid://bakm13vxpyweq" path="res://Assets/ant enemy1.png" id="1_d8veo"]
 [ext_resource type="Texture2D" uid="uid://h0uqw1ulrgg6" path="res://Assets/ant enemy2.png" id="2_be7jx"]
 
@@ -30,31 +30,22 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8a5r"]
-size = Vector2(18, 13)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
+size = Vector2(42, 33)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 script = ExtResource("1_be7jx")
+patrol_speed = null
+patrol_distance = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
 texture_filter = 1
-position = Vector2(0, -9)
+position = Vector2(22.5, 10)
+scale = Vector2(2.40625, 2.1875)
 sprite_frames = SubResource("SpriteFrames_hxglt")
 
-[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=1582221528]
-position = Vector2(0, -6.5)
-shape = SubResource("RectangleShape2D_t8a5r")
-
-[node name="Patrol Pause" type="Timer" parent="." unique_id=45032816]
-one_shot = true
-
-[node name="Attack Area" type="Area2D" parent="." unique_id=55028569]
-position = Vector2(0, -6.5)
-
-[node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=494486729]
-shape = SubResource("RectangleShape2D_t8a5r")
-
-[connection signal="timeout" from="Patrol Pause" to="." method="_on_patrol_pause_timeout"]
-[connection signal="body_entered" from="Attack Area" to="." method="_on_attack_area_body_entered"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297626906]
+position = Vector2(23, 10)
+shape = SubResource("RectangleShape2D_xuycy")
