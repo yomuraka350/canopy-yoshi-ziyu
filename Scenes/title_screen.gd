@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE := "res://Scenes/main.tscn"
+const GAME_SCENE := "res://level_1.tscn"
 
 @onready var start_button: Button = $VBoxContainer/StartButton
 @onready var quit_button: Button = $VBoxContainer/QuitButton
