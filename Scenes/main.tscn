@@ -1,3 +1,13 @@
 [gd_scene format=3 uid="uid://5842qcms2uji"]
 
 [node name="Main" type="Node2D" unique_id=2102160385]
+[ext_resource type="PackedScene" uid="uid://bftdj8jg0vsg8" path="res://Scenes/enemy_ant.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_h2yge"]
+
+[node name="main" type="Node2D" unique_id=1567329406]
+
+[node name="enemy ant" parent="." unique_id=1868449695 instance=ExtResource("1_0xm2m")]
+position = Vector2(146, 103)
+
+[node name="player" parent="." unique_id=1574285840 instance=ExtResource("2_h2yge")]
+position = Vector2(370, 206)

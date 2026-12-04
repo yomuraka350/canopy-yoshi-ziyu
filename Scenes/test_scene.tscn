@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="1_3dogw"]
 [ext_resource type="Texture2D" uid="uid://6f1ap027wywy" path="res://Assets/tileset-tree.png" id="2_r5l72"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="1_3dogw"]
+[ext_resource type="TileSet" uid="uid://cemc68cfsu6v3" path="res://Assets/nature_tilemap.tres" id="2_50ct6"]
+[ext_resource type="PackedScene" uid="uid://bftdj8jg0vsg8" path="res://Scenes/enemy_ant.tscn" id="3_50ct6"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t8a5r"]
 
