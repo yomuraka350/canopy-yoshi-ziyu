@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://enemy_ant.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b5igxetndq0yu" path="res://Scenes/chestbox.tscn" id="3_h2yge"]
 
 [node name="main" type="Node2D" unique_id=1567329406]
 
@@ -10,3 +11,6 @@ position = Vector2(146, 103)
 
 [node name="player" parent="." unique_id=1574285840 instance=ExtResource("2_h2yge")]
 position = Vector2(370, 206)
+
+[node name="chestbox" parent="." unique_id=1371315975 instance=ExtResource("3_h2yge")]
+position = Vector2(152, 199)
