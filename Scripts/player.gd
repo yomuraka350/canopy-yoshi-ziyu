@@ -77,6 +77,7 @@ func slam():
 	attacking = false
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+<<<<<<< HEAD:Scripts/player.gd
 	if body is Enemy:
 		body.die()
 	
@@ -94,3 +95,6 @@ func i_frames(duration : float = 2.0):
 	await get_tree().create_timer(duration).timeout
 	$AnimationPlayer.play("RESET")
 	is_invincible = false
+=======
+	pass # Replace with function body.
+>>>>>>> parent of 363394d (level3):player.gd
