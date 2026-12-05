@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c25qywutje64d"]
+
+[ext_resource type="PackedScene" uid="uid://dxlf6to6c34dx" path="res://Scenes/glowberry.tscn" id="1_ff5s1"]
+
+[node name="teat" type="Node2D" unique_id=1540402840]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=822663540]
+color = Color(0, 0, 0, 1)
+
+[node name="glowberry" parent="." unique_id=1033432495 instance=ExtResource("1_ff5s1")]
+position = Vector2(27, 38)

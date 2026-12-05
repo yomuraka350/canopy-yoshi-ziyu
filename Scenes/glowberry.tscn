@@ -1,39 +1,44 @@
 [gd_scene format=3 uid="uid://dxlf6to6c34dx"]
 
-[ext_resource type="Texture2D" uid="uid://1f1urcmwaprl" path="res://Assets/glowberry.png" id="1_54th5"]
-[ext_resource type="Script" uid="uid://dcmmn7rmwujop" path="res://Scenes/glowberry.gd" id="1_otbjo"]
+[ext_resource type="Texture2D" uid="uid://bfe7lucq5ugxw" path="res://Assets/glowberry.png" id="1_54th5"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hxglt"]
-light_mode = 1
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gxqj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_54th5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
-radius = 12.0415945
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxglt"]
 
-[sub_resource type="Gradient" id="Gradient_otbjo"]
-offsets = PackedFloat32Array(0, 0.41666666, 0.5441176, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.54901963, 0.54901963, 0.54901963, 1, 0.49019608, 0.49019608, 0.49019608, 1, 0, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_pv5j5"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xuycy"]
-gradient = SubResource("Gradient_otbjo")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
+gradient = SubResource("Gradient_pv5j5")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
+fill_to = Vector2(0.46041057, 0)
 
-[node name="glowberry" type="Area2D" unique_id=1657835212]
-script = ExtResource("1_otbjo")
+[node name="glowberry" type="Area2D" unique_id=1033432495]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=782176743]
-position = Vector2(0, 5)
-texture = ExtResource("1_54th5")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=958258320]
+position = Vector2(121.5, 93.5)
+scale = Vector2(1.3437499, 1.2812498)
+sprite_frames = SubResource("SpriteFrames_4gxqj")
 
-[node name="CanvasModulate" type="CanvasModulate" parent="Sprite2D" unique_id=586691234]
-material = SubResource("CanvasItemMaterial_hxglt")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1984283597]
+position = Vector2(121, 92)
+shape = SubResource("RectangleShape2D_hxglt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467760252]
-position = Vector2(0, 3)
-shape = SubResource("CircleShape2D_i3pqv")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=30209705]
-position = Vector2(0, 3)
-color = Color(0.99215686, 0.69411767, 0.25490198, 1)
-texture = SubResource("GradientTexture2D_xuycy")
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=183809760]
+position = Vector2(121, 92.00001)
+scale = Vector2(1.5624999, 1.3749999)
+color = Color(1, 0.6916667, 0.26, 1)
+texture = SubResource("GradientTexture2D_hxglt")
+texture_scale = 1.32
+height = 120.0
