@@ -1,9 +1,13 @@
-[gd_resource type="TileSet" format=3 uid="uid://cemc68cfsu6v3"]
+[gd_scene format=4 uid="uid://cavk25aofo3fe"]
 
-[ext_resource type="Texture2D" uid="uid://6f1ap027wywy" path="res://Assets/tileset-tree.png" id="1_5cqlu"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="1_3dogw"]
+[ext_resource type="Texture2D" uid="uid://6f1ap027wywy" path="res://Assets/tileset-tree.png" id="2_r5l72"]
+[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="3_50ct6"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t8a5r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_50ct6"]
-texture = ExtResource("1_5cqlu")
+texture = ExtResource("2_r5l72")
 texture_region_size = Vector2i(24, 24)
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
@@ -60,7 +64,28 @@ texture_region_size = Vector2i(24, 24)
 9:4/0 = 0
 9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[resource]
+[sub_resource type="TileSet" id="TileSet_t8a5r"]
 tile_size = Vector2i(24, 24)
-physics_layer_0/collision_layer = 3
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_50ct6")
+
+[node name="Test Scene" type="Node2D" unique_id=498262922]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=180134528]
+position = Vector2(589, 602)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=889898598]
+shape = SubResource("WorldBoundaryShape2D_t8a5r")
+
+[node name="Player" parent="." unique_id=785818448 instance=ExtResource("1_3dogw")]
+position = Vector2(409, 418)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=584977846]
+position = Vector2(589, 552)
+tile_map_data = PackedByteArray("AAABAAAAAAAIAAIAAAAAAAAAAAAIAAIAAAD//wAAAAAIAAIAAAD+/wAAAAAIAAIAAAD9/wAAAAAIAAIAAAD8/wAAAAAIAAIAAAD7/wAAAAAIAAIAAAD6/wAAAAAFAAIAAAD7/wEAAAAGAAMAAAD8/wEAAAAIAAMAAAD9/wEAAAAIAAMAAAD+/wEAAAAIAAMAAAD//wEAAAAIAAMAAAD//wIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAMAAAAIAAMAAAD//wMAAAAIAAMAAAD+/wMAAAAIAAAAAAD9/wIAAAAIAAMAAAAAAAEAAAAIAAMAAAABAAEAAAAIAAAAAAABAAIAAAAIAAAAAAD+/wIAAAAIAAMAAAD8/wIAAAAJAAAAAAD8/wMAAAAIAAMAAAD9/wMAAAAIAAAAAAABAAMAAAAIAAMAAAA=")
+tile_set = SubResource("TileSet_t8a5r")
+
+[node name="Enemy Ant" parent="." unique_id=1078666030 instance=ExtResource("3_50ct6")]
+position = Vector2(178, 491)
