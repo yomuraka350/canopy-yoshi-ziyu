@@ -77,6 +77,7 @@ func slam():
 	attacking = false
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+<<<<<<< HEAD:Scripts/player.gd
 	if body is Enemy:
 		body.die()
 	
@@ -117,3 +118,6 @@ func eat_glowberry():
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 =======
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
+=======
+	pass # Replace with function body.
+>>>>>>> parent of 363394d (level3):player.gd

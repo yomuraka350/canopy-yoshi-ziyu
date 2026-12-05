@@ -205,6 +205,7 @@ size = Vector2(20, 14)
 script = ExtResource("1_6t5aa")
 
 <<<<<<< HEAD:Scenes/player.tscn
+<<<<<<< HEAD:Scenes/player.tscn
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=373699292]
 libraries/ = SubResource("AnimationLibrary_fkybt")
 
@@ -213,6 +214,17 @@ collision_layer = 2
 collision_mask = 2
 monitoring = false
 monitorable = false
+=======
+[sub_resource type="Gradient" id="Gradient_i3pqv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
+gradient = SubResource("Gradient_i3pqv")
+width = 200
+height = 200
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+>>>>>>> parent of 363394d (level3):player.tscn
 
 [node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=1620409528]
 <<<<<<< HEAD
@@ -261,7 +273,16 @@ position_smoothing_enabled = true
 position_smoothing_speed = 12.0
 
 <<<<<<< HEAD:Scenes/player.tscn
+<<<<<<< HEAD:Scenes/player.tscn
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_hitbox_body_entered"]
 =======
+=======
+[node name="GlowLight" type="PointLight2D" parent="." unique_id=1285137825]
+position = Vector2(3, -6.999999)
+scale = Vector2(3.3105469, 3.441406)
+color = Color(1, 1, 0.61960787, 1)
+texture = SubResource("GradientTexture2D_hxglt")
+
+>>>>>>> parent of 363394d (level3):player.tscn
 [connection signal="body_entered" from="Attack Hitbox" to="." method="_on_attack_hitbox_body_entered"]
 >>>>>>> parent of c6fc577 (level1-3):player.tscn
