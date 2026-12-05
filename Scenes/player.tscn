@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kdlsubwpwyp4"]
 
-[ext_resource type="Script" uid="uid://by76ckf7vh8ey" path="res://Scripts/player.gd" id="1_6t5aa"]
+[ext_resource type="Script" uid="uid://by76ckf7vh8ey" path="res://player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://gyhyc70ru028" path="res://Assets/Frog/frog-slam-and-spin-Sheet.png" id="2_dw050"]
 [ext_resource type="Texture2D" uid="uid://dg78wtt5r4sc5" path="res://Assets/Frog/frog-walk-Sheet.png" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://doo164adugt6a" path="res://icon.svg" id="4_vgqql"]
@@ -194,6 +194,8 @@ libraries/ = SubResource("AnimationLibrary_fkybt")
 [node name="Attack Area" type="Area2D" parent="." unique_id=1686629859]
 collision_layer = 2
 collision_mask = 2
+monitoring = false
+monitorable = false
 
 [node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=1620409528]
 position = Vector2(14, -3)

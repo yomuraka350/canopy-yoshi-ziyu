@@ -52,9 +52,10 @@ func animate():
 	else:
 		$AnimatedSprite2D.play("default")
 
-#Plays death animation and deletes self
+# Plays death animation and deletes self
 func die():
 	print("Enemy died")	## TODO: Implement this
+	queue_free()
 
 # Pauses and switches patrol directions
 func _on_patrol_pause_timeout() -> void:
