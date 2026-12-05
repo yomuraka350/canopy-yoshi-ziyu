@@ -237,4 +237,4 @@ position = Vector2(-428, -130)
 position = Vector2(80, 649)
 
 [node name="glowberry" parent="." unique_id=1657835212 instance=ExtResource("5_l4wr6")]
-position = Vector2(258, 634)
+position = Vector2(317, 630)
