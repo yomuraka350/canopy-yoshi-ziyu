@@ -89,4 +89,3 @@ tile_set = SubResource("TileSet_t8a5r")
 
 [node name="Enemy Ant" parent="." unique_id=1078666030 instance=ExtResource("3_50ct6")]
 position = Vector2(178, 491)
-collision_mask = 2
