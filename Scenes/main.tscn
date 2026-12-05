@@ -1,23 +1,7 @@
-[gd_scene format=3 uid="uid://5842qcms2uji"]
+[gd_scene format=3 uid="uid://bdwkeyoql4kfc"]
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-[node name="Main" type="Node2D" unique_id=2102160385]
-[ext_resource type="PackedScene" uid="uid://bftdj8jg0vsg8" path="res://Scenes/enemy_ant.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_h2yge"]
-=======
-[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://enemy_ant.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="2_h2yge"]
->>>>>>> parent of cfa716c (Fixed missing ant scene)
-=======
-[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://enemy_ant.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="2_h2yge"]
->>>>>>> parent of cfa716c (Fixed missing ant scene)
-=======
-[ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://enemy_ant.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="2_h2yge"]
->>>>>>> parent of cfa716c (Fixed missing ant scene)
 
 [node name="main" type="Node2D" unique_id=1567329406]
 

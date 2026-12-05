@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxlf6to6c34dx"]
 
 [ext_resource type="Texture2D" uid="uid://1f1urcmwaprl" path="res://Assets/glowberry.png" id="1_54th5"]
-[ext_resource type="Script" uid="uid://dcmmn7rmwujop" path="res://Scenes/glowberry.gd" id="1_otbjo"]
+[ext_resource type="Script" uid="uid://dcmmn7rmwujop" path="res://Scripts/glowberry.gd" id="1_otbjo"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hxglt"]
 light_mode = 1

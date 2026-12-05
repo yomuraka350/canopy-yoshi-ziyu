@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpq0sh5uw55q7"]
 
-[ext_resource type="Script" uid="uid://ob1b2jbatp14" path="res://ant.gd" id="1_be7jx"]
+[ext_resource type="Script" uid="uid://ob1b2jbatp14" path="res://Scripts/ant.gd" id="1_be7jx"]
 [ext_resource type="Texture2D" uid="uid://bakm13vxpyweq" path="res://Assets/ant enemy1.png" id="1_d8veo"]
 [ext_resource type="Texture2D" uid="uid://h0uqw1ulrgg6" path="res://Assets/ant enemy2.png" id="2_be7jx"]
 
