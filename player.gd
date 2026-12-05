@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name Player
 ## TODO Fine tune movement, now with delta
 
 @export var speed := 160.0

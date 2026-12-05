@@ -156,10 +156,21 @@ height = 200
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
+[node name="Attack Area" type="Area2D" parent="." unique_id=1686629859]
+collision_layer = 2
+collision_mask = 2
 
 [node name="Player" type="CharacterBody2D" unique_id=785818448 groups=["player"]]
 script = ExtResource("1_pbfsw")
 acceleration = 0.25
+[node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=1620409528]
+position = Vector2(14, -3)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Attack Area" unique_id=2068232789]
+position = Vector2(14.000001, -3)
+scale = Vector2(0.1400304, 0.03684086)
+texture = ExtResource("4_vgqql")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1336522113]
 texture_filter = 1
@@ -181,7 +192,7 @@ shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=604007821]
 position = Vector2(0, -29)
-zoom = Vector2(3, 3)
+zoom = Vector2(4, 4)
 position_smoothing_enabled = true
 position_smoothing_speed = 12.0
 
