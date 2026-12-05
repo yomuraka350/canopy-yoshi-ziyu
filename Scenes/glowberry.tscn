@@ -17,6 +17,7 @@ animations = [{
 "speed": 5.0
 }]
 
+<<<<<<< HEAD
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hxglt"]
 <<<<<<< HEAD
 
@@ -24,6 +25,10 @@ animations = [{
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 =======
 size = Vector2(23, 22)
+=======
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
+radius = 17.0
+>>>>>>> parent of 8978164 (title)
 
 [sub_resource type="Gradient" id="Gradient_otbjo"]
 offsets = PackedFloat32Array(0, 0.5441176, 0.54901963, 1)
@@ -62,7 +67,11 @@ height = 120.0
 =======
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467760252]
 position = Vector2(1, -1)
+<<<<<<< HEAD
 shape = SubResource("RectangleShape2D_hxglt")
+=======
+shape = SubResource("CircleShape2D_i3pqv")
+>>>>>>> parent of 8978164 (title)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=30209705]
 color = Color(0.99215686, 0.69411767, 0.25490198, 1)
