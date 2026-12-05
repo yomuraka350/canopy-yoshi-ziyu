@@ -30,7 +30,11 @@ animations = [{
 "speed": 5.0
 }]
 
+<<<<<<< HEAD:Scenes/enemy_ant.tscn
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t8a5r"]
+=======
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
+>>>>>>> parent of c6fc577 (level1-3):enemy_ant.tscn
 size = Vector2(18, 13)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
@@ -43,6 +47,7 @@ texture_filter = 1
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
 
+<<<<<<< HEAD:Scenes/enemy_ant.tscn
 [node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=1582221528]
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_t8a5r")
@@ -58,3 +63,8 @@ shape = SubResource("RectangleShape2D_t8a5r")
 
 [connection signal="timeout" from="Patrol Pause" to="." method="_on_patrol_pause_timeout"]
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_area_body_entered"]
+=======
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297626906]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_xuycy")
+>>>>>>> parent of c6fc577 (level1-3):enemy_ant.tscn
