@@ -204,6 +204,7 @@ size = Vector2(20, 14)
 [node name="Player" type="CharacterBody2D" unique_id=785818448]
 script = ExtResource("1_6t5aa")
 
+<<<<<<< HEAD:Scenes/player.tscn
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=373699292]
 libraries/ = SubResource("AnimationLibrary_fkybt")
 
@@ -235,6 +236,11 @@ visible = false
 position = Vector2(14.000001, -3)
 scale = Vector2(0.1400304, 0.03684086)
 texture = ExtResource("4_vgqql")
+=======
+[node name="Player" type="CharacterBody2D" unique_id=785818448]
+script = ExtResource("1_pbfsw")
+acceleration = 0.25
+>>>>>>> parent of c6fc577 (level1-3):player.tscn
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1336522113]
 texture_filter = 1
@@ -254,4 +260,8 @@ zoom = Vector2(4, 4)
 position_smoothing_enabled = true
 position_smoothing_speed = 12.0
 
+<<<<<<< HEAD:Scenes/player.tscn
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_hitbox_body_entered"]
+=======
+[connection signal="body_entered" from="Attack Hitbox" to="." method="_on_attack_hitbox_body_entered"]
+>>>>>>> parent of c6fc577 (level1-3):player.tscn
