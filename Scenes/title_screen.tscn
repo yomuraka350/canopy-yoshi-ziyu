@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://b86xywfimk23n"]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [ext_resource type="Script" uid="uid://bbvbd2dyu0aj" path="res://Scripts/title_screen.gd" id="1_4gxqj"]
+=======
+[ext_resource type="Script" uid="uid://csrvum1ndtvfx" path="res://Scenes/title_screen.gd" id="1_4gxqj"]
+>>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 =======
 [ext_resource type="Script" uid="uid://csrvum1ndtvfx" path="res://Scenes/title_screen.gd" id="1_4gxqj"]
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")

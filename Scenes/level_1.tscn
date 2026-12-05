@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 [gd_scene format=4 uid="uid://de0axj0i47ts3"]
 
 [ext_resource type="Texture2D" uid="uid://wgysy05ewb0p" path="res://Assets/background1-3.png" id="1_3hls8"]
@@ -238,6 +239,8 @@ next_scene = "uid://31gqvgupjmye"
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("3_hn12h")]
 position = Vector2(80, 648)
 =======
+=======
+>>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 [gd_scene format=3 uid="uid://de0axj0i47ts3"]
 
 [ext_resource type="Texture2D" path="res://Assets/background1-3.png" id="1_3hls8"]
@@ -249,4 +252,7 @@ position = Vector2(576, 323)
 texture = ExtResource("1_3hls8")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1022182359]
+<<<<<<< HEAD
+>>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
+=======
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
