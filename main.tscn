@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bdwkeyoql4kfc"]
+[gd_scene format=3 uid="uid://co05661eek2fv"]
 
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://enemy_ant.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://player.tscn" id="2_h2yge"]

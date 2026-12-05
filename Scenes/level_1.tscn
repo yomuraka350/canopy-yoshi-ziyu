@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ccubv5gu5utec"]
+
+[ext_resource type="Texture2D" uid="uid://wgysy05ewb0p" path="res://Assets/background1-3.png" id="1_3hls8"]
+
+[node name="level1" type="Node2D" unique_id=1485462418]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=224708587]
+position = Vector2(576, 323)
+texture = ExtResource("1_3hls8")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1022182359]
