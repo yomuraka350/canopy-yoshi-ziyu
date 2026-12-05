@@ -31,21 +31,22 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
-size = Vector2(42, 33)
+size = Vector2(18, 13)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_be7jx")
-patrol_speed = null
 patrol_distance = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
 texture_filter = 1
-position = Vector2(22.5, 10)
-scale = Vector2(2.40625, 2.1875)
+position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297626906]
-position = Vector2(23, 10)
+position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_xuycy")
+
+[node name="Patrol Pause" type="Timer" parent="." unique_id=2064686667]
+one_shot = true
