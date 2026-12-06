@@ -6,7 +6,18 @@ class_name Player
 @export var speed : float = 128.0
 @export var acceleration : float = 12.0 # Higher values make you tankier
 @export var slam_velocity : float = -400.0
-var hp := 3
+signal hp_changed(value)
+signal coins_changed(value)
+
+var hp := 3:
+	set(v):
+		hp = clampi(v, 0, 3)
+		hp_changed.emit(hp)
+
+var coins := 0:
+	set(v):
+		coins = v
+		coins_changed.emit(coins)
 
 var attacking := false
 var spinning := false
@@ -86,10 +97,17 @@ func take_damage(enemy : Enemy = null):
 	if !is_invincible:
 		print("Took damage")
 		hp -= 1
+		if hp <= 0:
+			die()
+			return
 		i_frames()
 		if enemy:
 			velocity.x += 1000.0 * sign(position.x - enemy.position.x)
-			
+
+func die():
+	set_physics_process(false)
+	await get_tree().create_timer(0.5).timeout
+	get_tree().reload_current_scene()
 func i_frames(duration : float = 2.0):
 	is_invincible = true
 	$AnimationPlayer.play("Invincible")
@@ -116,3 +134,5 @@ func eat_glowberry():
 	var t_off = create_tween().set_parallel(true)
 	t_off.tween_property(glow_light, "energy", 0.0, 2.0)
 	t_off.tween_property(sprite, "modulate", Color.WHITE, 2.0)
+
+var glowberry_count := 0

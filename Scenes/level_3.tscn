@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="3_53xsp"]
 [ext_resource type="PackedScene" uid="uid://dcgf5bcp27mpj" path="res://Scenes/player.tscn" id="4_5e78q"]
 [ext_resource type="PackedScene" uid="uid://dxlf6to6c34dx" path="res://Scenes/glowberry.tscn" id="5_l4wr6"]
+[ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="6_qf6rc"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hxglt"]
 distance = -649.0
@@ -238,3 +239,5 @@ position = Vector2(80, 649)
 
 [node name="glowberry" parent="." unique_id=1657835212 instance=ExtResource("5_l4wr6")]
 position = Vector2(317, 630)
+
+[node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("6_qf6rc")]
