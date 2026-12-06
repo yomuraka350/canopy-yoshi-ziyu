@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_wi344"]
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="3_f6i20"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_wi344"]
+[ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="5_f6i20"]
 
 [node name="Level 4" type="Node2D" unique_id=608321122]
 
@@ -47,3 +48,6 @@ z_index = -5
 position = Vector2(-384, -358.00003)
 scale = Vector2(2.0849292, 2.0849292)
 texture = ExtResource("1_kdkq3")
+
+[node name="Portal" parent="." unique_id=654815443 instance=ExtResource("5_f6i20")]
+position = Vector2(-1812, -968)
