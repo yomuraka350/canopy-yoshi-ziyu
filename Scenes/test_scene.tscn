@@ -44,6 +44,7 @@ tile_set = SubResource("TileSet_t8a5r")
 
 [node name="Enemy Ant" parent="." unique_id=1078666030 instance=ExtResource("3_50ct6")]
 position = Vector2(178, 491)
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
@@ -55,3 +56,6 @@ position = Vector2(136, 571)
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 =======
 >>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
+=======
+collision_mask = 2
+>>>>>>> parent of 7f3086a (Slight tweaks)

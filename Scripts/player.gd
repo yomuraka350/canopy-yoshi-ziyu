@@ -79,7 +79,7 @@ func slam():
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 <<<<<<< HEAD:Scripts/player.gd
 	if body is Enemy:
-		body.die()
+		pass
 	
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
