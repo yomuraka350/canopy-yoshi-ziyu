@@ -20,19 +20,18 @@ func _physics_process(delta):
 	move_and_slide()
 
 func patrol(delta : float):
-
 	if direction:
-		velocity.x += direction * speed / acceleration * delta
+		velocity.x += direction * speed / acceleration
 		if (position.x >= starting_position.x + patrol_distance && direction == 1) || (position.x <= starting_position.x && direction == -1):
 			direction = 0
 			$"Patrol Pause".start()
 
 	else:
 		if velocity.x < 0:
-			velocity.x += speed / acceleration * delta
+			velocity.x += speed / acceleration
 			velocity.x = clamp(velocity.x, -speed, 0)
 		elif velocity.x > 0:
-			velocity.x -= speed / acceleration * delta
+			velocity.x -= speed / acceleration
 			velocity.x = clamp(velocity.x, 0, speed)
 
 	velocity.x = clamp(velocity.x, -speed, speed)
@@ -52,9 +51,10 @@ func animate():
 	else:
 		$AnimatedSprite2D.play("default")
 
-#Plays death animation and deletes self
+# Plays death animation and deletes self
 func die():
 	print("Enemy died")	## TODO: Implement this
+	queue_free()
 
 # Pauses and switches patrol directions
 func _on_patrol_pause_timeout() -> void:
