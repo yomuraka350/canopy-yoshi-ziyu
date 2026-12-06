@@ -70,6 +70,9 @@ size = Vector2(22, 6)
 =======
 size = Vector2(22, 6)
 >>>>>>> parent of 7f3086a (Slight tweaks)
+=======
+size = Vector2(22, 6)
+>>>>>>> parent of 7f3086a (Slight tweaks)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("3_i3pqv")
@@ -238,7 +241,11 @@ fill_to = Vector2(0.5, 0)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 position = Vector2(16, -3)
+=======
+position = Vector2(14, -3)
+>>>>>>> parent of 7f3086a (Slight tweaks)
 =======
 position = Vector2(14, -3)
 >>>>>>> parent of 7f3086a (Slight tweaks)
