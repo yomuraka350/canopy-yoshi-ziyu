@@ -17,13 +17,13 @@ func _ready():
 	$AnimationPlayer.play("RESET")
 
 func _physics_process(delta):
-	get_input(delta)
+	get_input()
 	apply_gravity(delta)
 	animate()
 	
 	move_and_slide()
 
-func get_input(delta : float):
+func get_input():
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x += direction * speed / acceleration

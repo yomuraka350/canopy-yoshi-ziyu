@@ -185,14 +185,15 @@ animations = [{
 size = Vector2(20, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=785818448]
+z_index = 1
 script = ExtResource("1_6t5aa")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=373699292]
 libraries/ = SubResource("AnimationLibrary_fkybt")
 
 [node name="Attack Area" type="Area2D" parent="." unique_id=1686629859]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 0
+collision_mask = 4
 monitoring = false
 monitorable = false
 
@@ -204,9 +205,6 @@ shape = SubResource("RectangleShape2D_i3pqv")
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_acn8e")
-animation = &"slam"
-frame = 4
-frame_progress = 1.0
 
 [node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=672982334]
 position = Vector2(0, -7)
