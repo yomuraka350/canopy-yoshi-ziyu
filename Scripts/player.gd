@@ -43,7 +43,8 @@ func get_input():
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		
+
+# Animation handler
 func animate():
 	if !attacking:
 		if velocity.x > 0:
@@ -60,19 +61,28 @@ func animate():
 			$AnimatedSprite2D.play("walk")
 		else:
 			$AnimatedSprite2D.play("default")
-		
+
+# Player's main mechanic; both an attack and jump
 func slam():
+	# Keeps attack to one side
 	if $AnimatedSprite2D.flip_h:
 		$"Attack Area".scale.x = -1
 	else:
 		$"Attack Area".scale.x = 1
+	
 	attacking = true
 	$AnimatedSprite2D.play("slam")
-	await get_tree().create_timer(2.0/12.0).timeout
+	await get_tree().create_timer(2.0/18.0).timeout
 	$"Attack Area".monitoring = true
-	await get_tree().create_timer(1.0/12.0).timeout
+	await get_tree().create_timer(1.0/18.0).timeout
 	$"Attack Area".monitoring = false
+	
+	# Coyote-frames kind of
+	if velocity.y < 0:
+		velocity.y = 0
+		
 	velocity.y += slam_velocity
+	
 	await $AnimatedSprite2D.animation_finished # Might cause issues
 	$AnimatedSprite2D.play("spin")
 	spinning = true
@@ -81,7 +91,8 @@ func slam():
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body is Enemy:
 		body.die()
-	
+
+# Applies damage and knockback (If applicable) to player
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
 		print("Took damage")
@@ -89,7 +100,8 @@ func take_damage(enemy : Enemy = null):
 		i_frames()
 		if enemy:
 			velocity.x += 1000.0 * sign(position.x - enemy.position.x)
-			
+
+# Makes the player invincible for a time
 func i_frames(duration : float = 2.0):
 	is_invincible = true
 	$AnimationPlayer.play("Invincible")

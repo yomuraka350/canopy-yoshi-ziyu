@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_yb6aw"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="3_yb6aw"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="4_67u3v"]
+[ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="5_helb0"]
 
 [node name="Level 6" type="Node2D" unique_id=1669763241]
 
@@ -41,3 +42,9 @@ patrol_distance = 150.0
 
 [node name="Portal" parent="." unique_id=654815443 instance=ExtResource("4_67u3v")]
 position = Vector2(3001, -488)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=235476393]
+z_index = -4
+position = Vector2(1738.9999, -87)
+scale = Vector2(3.624335, 3.624335)
+texture = ExtResource("5_helb0")
