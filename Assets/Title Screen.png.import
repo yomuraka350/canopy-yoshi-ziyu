@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhbl0iolhsbib"
-path="res://.godot/imported/npcSquirrel3.png-c15b6b826f97427698064ee021fc1fea.ctex"
+uid="uid://ca8gstvwbcncq"
+path="res://.godot/imported/Title Screen.png-01333323630ef833df469803b2210f4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/npcSquirrel3.png"
-dest_files=["res://.godot/imported/npcSquirrel3.png-c15b6b826f97427698064ee021fc1fea.ctex"]
+source_file="res://Assets/Title Screen.png"
+dest_files=["res://.godot/imported/Title Screen.png-01333323630ef833df469803b2210f4e.ctex"]
 
 [params]
 

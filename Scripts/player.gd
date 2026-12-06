@@ -3,9 +3,9 @@ class_name Player
 
 ## TODO Fine tune movement, now with delta
 
-@export var speed := 128.0
-@export var acceleration := .125 # Higher values make you tankier
-@export var slam_velocity := -400.0
+@export var speed : float = 128.0
+@export var acceleration : float = 12.0 # Higher values make you tankier
+@export var slam_velocity : float = -400.0
 var hp := 3
 
 var attacking := false
@@ -20,18 +20,19 @@ func _physics_process(delta):
 	get_input(delta)
 	apply_gravity(delta)
 	animate()
+	
 	move_and_slide()
 
 func get_input(delta : float):
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
-		velocity.x += direction * speed / acceleration * delta
+		velocity.x += direction * speed / acceleration
 	else:
 		if velocity.x < 0:
-			velocity.x += speed / acceleration * delta
+			velocity.x += speed / acceleration
 			velocity.x = clamp(velocity.x, -speed, 0)
 		elif velocity.x > 0:
-			velocity.x -= speed / acceleration * delta
+			velocity.x -= speed / acceleration
 			velocity.x = clamp(velocity.x, 0, speed)
 	
 	velocity.x = clamp(velocity.x, -speed, speed)
@@ -67,8 +68,9 @@ func slam():
 		$"Attack Area".scale.x = 1
 	attacking = true
 	$AnimatedSprite2D.play("slam")
-	$"Attack Area".monitoring = true
 	await get_tree().create_timer(2.0/12.0).timeout
+	$"Attack Area".monitoring = true
+	await get_tree().create_timer(1.0/12.0).timeout
 	$"Attack Area".monitoring = false
 	velocity.y += slam_velocity
 	await $AnimatedSprite2D.animation_finished # Might cause issues
@@ -77,9 +79,8 @@ func slam():
 	attacking = false
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
-<<<<<<< HEAD:Scripts/player.gd
 	if body is Enemy:
-		pass
+		body.die()
 	
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
@@ -95,8 +96,6 @@ func i_frames(duration : float = 2.0):
 	await get_tree().create_timer(duration).timeout
 	$AnimationPlayer.play("RESET")
 	is_invincible = false
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -114,10 +113,3 @@ func eat_glowberry():
 	glow_tween.chain().tween_interval(GLOW_DURATION)
 	glow_tween.chain().tween_property(glow_light, "energy", 0.0, 2.0)
 	glow_tween.parallel().tween_property(sprite, "modulate", Color.WHITE, 2.0)
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-	pass # Replace with function body.
->>>>>>> parent of 363394d (level3):player.gd
