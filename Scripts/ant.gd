@@ -16,39 +16,17 @@ func _physics_process(delta):
 	patrol(delta)
 	apply_gravity(delta)
 	animate()
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 	move_and_slide()
 
 func patrol(delta : float):
 
-=======
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-	
-	move_and_slide()
-	
-func patrol(delta : float):
-	
-<<<<<<< HEAD
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 	if direction:
 		velocity.x += direction * speed / acceleration * delta
 		if (position.x >= starting_position.x + patrol_distance && direction == 1) || (position.x <= starting_position.x && direction == -1):
 			direction = 0
 			$"Patrol Pause".start()
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-			
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-			
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 	else:
 		if velocity.x < 0:
 			velocity.x += speed / acceleration * delta
@@ -56,57 +34,25 @@ func patrol(delta : float):
 		elif velocity.x > 0:
 			velocity.x -= speed / acceleration * delta
 			velocity.x = clamp(velocity.x, 0, speed)
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-	
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-	
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 	velocity.x = clamp(velocity.x, -speed, speed)
 
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-	
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-	
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 func animate():
 	if velocity.x > 0:
 			$AnimatedSprite2D.flip_h = false
 	elif velocity.x < 0:
 		$AnimatedSprite2D.flip_h = true
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-		
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-		
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 	if direction:
 			$AnimatedSprite2D.play("walk")
 	else:
 		$AnimatedSprite2D.play("default")
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 # Plays death animation and deletes self
-=======
-#Plays death animation and deletes self
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-#Plays death animation and deletes self
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
 func die():
 	print("Enemy died")	## TODO: Implement this
 	queue_free()

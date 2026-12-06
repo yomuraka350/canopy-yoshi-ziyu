@@ -77,9 +77,8 @@ func slam():
 	attacking = false
 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
-<<<<<<< HEAD:Scripts/player.gd
 	if body is Enemy:
-		body.die()
+		pass
 	
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
@@ -95,8 +94,6 @@ func i_frames(duration : float = 2.0):
 	await get_tree().create_timer(duration).timeout
 	$AnimationPlayer.play("RESET")
 	is_invincible = false
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -114,10 +111,3 @@ func eat_glowberry():
 	glow_tween.chain().tween_interval(GLOW_DURATION)
 	glow_tween.chain().tween_property(glow_light, "energy", 0.0, 2.0)
 	glow_tween.parallel().tween_property(sprite, "modulate", Color.WHITE, 2.0)
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
->>>>>>> parent of b2b4343 (Revert "Merge branch 'main' into ziyu")
-=======
-	pass # Replace with function body.
->>>>>>> parent of 363394d (level3):player.gd
