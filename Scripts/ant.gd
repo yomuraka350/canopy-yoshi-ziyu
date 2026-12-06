@@ -1,9 +1,9 @@
 extends CharacterBody2D
 class_name Enemy
 
-@export var speed := 40.0       # Patrol speed
-@export var acceleration := 0.25
-@export var patrol_distance := 100.0   # Must be positive. Patrolling always starts left to right.
+@export var speed : float = 40.0       # Patrol speed
+@export var acceleration : float = 8.0
+@export var patrol_distance : float = 100.0   # Must be positive. Patrolling always starts left to right.
 
 var starting_position : Vector2
 var can_attack = true
@@ -13,13 +13,13 @@ func _ready():
 	starting_position = position
 
 func _physics_process(delta):
-	patrol(delta)
+	patrol()
 	apply_gravity(delta)
 	animate()
 
 	move_and_slide()
 
-func patrol(delta : float):
+func patrol():
 	if direction:
 		velocity.x += direction * speed / acceleration
 		if (position.x >= starting_position.x + patrol_distance && direction == 1) || (position.x <= starting_position.x && direction == -1):
