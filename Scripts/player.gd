@@ -6,11 +6,11 @@ class_name Player
 @export var speed : float = 128.0
 @export var acceleration : float = 12.0 # Higher values make you tankier
 @export var slam_velocity : float = -400.0
-var hp := 3
 var last_safe_position : Vector2
 signal hp_changed(value)
 signal coins_changed(value)
 
+var hp := 3:
 	set(v):
 		hp = clampi(v, 0, 3)
 		hp_changed.emit(hp)
