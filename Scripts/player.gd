@@ -32,6 +32,7 @@ func _physics_process(delta):
 	get_input()
 	apply_gravity(delta)
 	animate()
+	set_last_safe_position()
 
 	move_and_slide()
 
@@ -136,6 +137,14 @@ func i_frames(duration : float = 2.0):
 func play_sound_randomized(sfx : AudioStreamPlayer2D, x : float, y : float):
 	sfx.pitch_scale = randf_range(x, y)
 	sfx.play()
+	
+func set_last_safe_position():
+	if is_on_floor():
+		last_safe_position = position
+
+func respawn_safe():
+	position = last_safe_position
+	velocity = Vector2(0,0)
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D

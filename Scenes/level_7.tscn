@@ -90,4 +90,5 @@ texture = ExtResource("6_ppxtb")
 [node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("7_7e1oo")]
 position = Vector2(1630, 279.99994)
 scale = Vector2(300, 12.609)
+
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("8_38lld")]
