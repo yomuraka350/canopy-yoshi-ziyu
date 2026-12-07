@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://chft7iyirwgd0" path="res://Assets/tileset-tree-ziyu.png" id="2_hbghi"]
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="3_hn12h"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="5_rka8t"]
+[ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="6_evi0p"]
+[ext_resource type="PackedScene" uid="uid://25qj1s2fby03" path="res://Scenes/npc.tscn" id="7_lsmp6"]
+[ext_resource type="PackedScene" uid="uid://b5igxetndq0yu" path="res://Scenes/chestbox.tscn" id="8_wrinw"]
+[ext_resource type="PackedScene" uid="uid://c76uocj0mwli4" path="res://Scenes/coin.tscn" id="9_chwpn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hxglt"]
 
@@ -236,3 +240,16 @@ next_scene = "uid://31gqvgupjmye"
 
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("3_hn12h")]
 position = Vector2(80, 648)
+
+[node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("6_evi0p")]
+
+[node name="npc" parent="." unique_id=609384575 instance=ExtResource("7_lsmp6")]
+position = Vector2(207, 622)
+
+[node name="chestbox" parent="." unique_id=1371315975 instance=ExtResource("8_wrinw")]
+position = Vector2(-79, 499)
+reward_scene = ExtResource("9_chwpn")
+
+[node name="chestbox2" parent="." unique_id=363152004 instance=ExtResource("8_wrinw")]
+position = Vector2(133, 496)
+reward_scene = ExtResource("9_chwpn")

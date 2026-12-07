@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5igxetndq0yu"]
 
 [ext_resource type="Texture2D" uid="uid://cigt46kxb7vwc" path="res://Assets/chest box.png" id="1_j0huy"]
-[ext_resource type="Script" uid="uid://cawa0a8fbkw2b" path="res://Scenes/chestbox.gd" id="1_ldcl6"]
+[ext_resource type="Script" uid="uid://cawa0a8fbkw2b" path="res://Scripts/chestbox.gd" id="1_ldcl6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ldcl6"]
 atlas = ExtResource("1_j0huy")
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ldcl6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"close",
 "speed": 5.0
 }, {
@@ -61,9 +61,7 @@ script = ExtResource("1_ldcl6")
 position = Vector2(218, 136)
 scale = Vector2(2.1875, 2.125)
 sprite_frames = SubResource("SpriteFrames_hxglt")
-animation = &"open"
-frame = 3
-frame_progress = 1.0
+animation = &"close"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=314133220]
 position = Vector2(219, 138)

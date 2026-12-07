@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://kdlsubwpwyp4"]
+[gd_scene format=3 uid="uid://dcgf5bcp27mpj"]
 
 [ext_resource type="Script" uid="uid://2vo7hicvue4t" path="res://Scripts/player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://gyhyc70ru028" path="res://Assets/Frog/frog-slam-and-spin-Sheet.png" id="2_dw050"]
@@ -198,7 +198,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dogw"]
 size = Vector2(20, 14)
 
-[node name="Player" type="CharacterBody2D" unique_id=785818448]
+[sub_resource type="Gradient" id="Gradient_6t5aa"]
+offsets = PackedFloat32Array(0, 0.7297297, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.50579154, 0.50579154, 0.50579154, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
+gradient = SubResource("Gradient_6t5aa")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5071225, 0.5270655)
+fill_to = Vector2(0.5, 0)
+
+[node name="Player" type="CharacterBody2D" unique_id=785818448 groups=["player"]]
 z_index = 1
 script = ExtResource("1_6t5aa")
 
@@ -244,13 +256,19 @@ zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 position_smoothing_speed = 12.0
 
-[node name="Hurt SFX" type="AudioStreamPlayer2D" parent="." unique_id=1828353457]
-stream = ExtResource("5_x3wgy")
-volume_db = -3.714
-pitch_scale = 1.15
+[sub_resource type="Gradient" id="Gradient_6t5aa"]
+offsets = PackedFloat32Array(0, 0.7297297, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.50579154, 0.50579154, 0.50579154, 1, 0, 0, 0, 1)
 
-[node name="Slam SFX" type="AudioStreamPlayer2D" parent="." unique_id=436955549]
-stream = ExtResource("5_fkybt")
-volume_db = -9.607
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
+gradient = SubResource("Gradient_6t5aa")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5071225, 0.5270655)
+fill_to = Vector2(0.5, 0)
+
+[node name="Player" type="CharacterBody2D" unique_id=785818448 groups=["player"]]
+z_index = 1
 
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_hitbox_body_entered"]
