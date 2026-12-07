@@ -1,12 +1,15 @@
 [gd_scene format=4 uid="uid://6qi656npd67s"]
 
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="1_hproo"]
+[ext_resource type="Script" uid="uid://dtkki0syit5ta" path="res://Scenes/level_4.gd" id="1_mb3x2"]
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="1_wb8gp"]
-[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_hvaeu"]
+[ext_resource type="PackedScene" uid="uid://dcgf5bcp27mpj" path="res://Scenes/player.tscn" id="2_hvaeu"]
 [ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="3_ihmlp"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_ip5ew"]
+[ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="7_02esc"]
 
 [node name="Level 5" type="Node2D" unique_id=1862106690]
+script = ExtResource("1_mb3x2")
 
 [node name="Portal" parent="." unique_id=654815443 instance=ExtResource("1_hproo")]
 position = Vector2(2118, -848)
@@ -41,3 +44,5 @@ speed = 50.0
 [node name="Enemy Ant3" parent="Enemies" unique_id=1316389514 instance=ExtResource("4_ip5ew")]
 position = Vector2(2246, -384)
 speed = 45.0
+
+[node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("7_02esc")]

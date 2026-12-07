@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bqvhcxhk2sfrx"]
+
+[ext_resource type="Texture2D" uid="uid://bfh8e1krugv62" path="res://Assets/final-level1.png" id="1_xobtg"]
+[ext_resource type="Texture2D" uid="uid://blbce8bww8w4v" path="res://Assets/final-level2.png" id="2_b2iev"]
+[ext_resource type="Texture2D" uid="uid://de6uspwwt6rqf" path="res://Assets/final-level3.png" id="3_xpppa"]
+[ext_resource type="Texture2D" uid="uid://c3nq1xrt8r2pj" path="res://Assets/final-level4.png" id="4_x8f2t"]
+[ext_resource type="Texture2D" uid="uid://b2yrqwr4k1rya" path="res://Assets/final-level5.png" id="5_4vpy6"]
+[ext_resource type="Texture2D" uid="uid://b6wiklhiem1is" path="res://Assets/final-level6.png" id="6_aybdy"]
+[ext_resource type="Texture2D" uid="uid://ww47n2i6dde6" path="res://Assets/final-level7.png" id="7_784bq"]
+[ext_resource type="Texture2D" uid="uid://bh71w8g16dk21" path="res://Assets/final-level8.png" id="8_20vd3"]
+[ext_resource type="Texture2D" uid="uid://ddwq6b0fwtsff" path="res://Assets/final-level9.png" id="9_vpnb2"]
+[ext_resource type="Texture2D" uid="uid://crg0ljx31h0ej" path="res://Assets/final-level10.png" id="10_4qx0g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hxglt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xobtg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_b2iev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xpppa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x8f2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4vpy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_aybdy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_784bq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_20vd3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vpnb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4qx0g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="final-level" type="Area2D" unique_id=1830360064]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=121508474]
+position = Vector2(574, 332)
+sprite_frames = SubResource("SpriteFrames_hxglt")
+autoplay = "default"
+frame = 9
+frame_progress = 1.0
