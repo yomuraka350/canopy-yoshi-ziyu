@@ -7,7 +7,7 @@ class_name Player
 @export var acceleration : float = 12.0 # Higher values make you tankier
 @export var slam_velocity : float = -400.0
 var hp := 3
-
+var last_safe_position : Vector2
 var attacking := false
 var spinning := false
 var is_invincible := false
@@ -20,6 +20,7 @@ func _physics_process(delta):
 	get_input()
 	apply_gravity(delta)
 	animate()
+	set_last_safe_position()
 	
 	move_and_slide()
 
@@ -80,7 +81,7 @@ func slam():
 	await get_tree().create_timer(1.0/18.0).timeout
 	$"Attack Area".monitoring = false
 	
-	# Coyote-frames kind of
+	# Coyote-frames, kind of
 	if velocity.y < 0:
 		velocity.y = 0
 		
@@ -91,6 +92,7 @@ func slam():
 	spinning = true
 	attacking = false
 
+# Hurts enemy if attack lands
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body is Enemy:
 		body.die()
@@ -117,6 +119,15 @@ func i_frames(duration : float = 2.0):
 func play_sound_randomized(sfx : AudioStreamPlayer2D, x : float, y : float):
 	sfx.pitch_scale = randf_range(x, y)
 	sfx.play()
+
+# Get last known position where player is on ground
+func set_last_safe_position():
+	if is_on_floor():
+		last_safe_position = position
+
+func respawn_safe():
+	position = last_safe_position
+	velocity = Vector2(0, 0)
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D

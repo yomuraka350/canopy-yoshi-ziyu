@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_hvaeu"]
 [ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="3_ihmlp"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_ip5ew"]
+[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="6_26dk1"]
 
 [node name="Level 5" type="Node2D" unique_id=1862106690]
 
@@ -41,3 +42,7 @@ speed = 50.0
 [node name="Enemy Ant3" parent="Enemies" unique_id=1316389514 instance=ExtResource("4_ip5ew")]
 position = Vector2(2246, -384)
 speed = 45.0
+
+[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("6_26dk1")]
+position = Vector2(1300, 615)
+scale = Vector2(322.56726, 37.238926)

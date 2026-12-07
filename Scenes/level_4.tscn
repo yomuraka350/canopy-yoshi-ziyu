@@ -5,6 +5,10 @@
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="3_f6i20"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_wi344"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="5_f6i20"]
+[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="6_dvrgg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk15n"]
+size = Vector2(2531, 398)
 
 [node name="Level 4" type="Node2D" unique_id=608321122]
 
@@ -52,3 +56,12 @@ texture = ExtResource("1_kdkq3")
 [node name="Portal" parent="." unique_id=654815443 instance=ExtResource("5_f6i20")]
 position = Vector2(-1812, -968)
 next_scene = "uid://6qi656npd67s"
+
+[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("6_dvrgg")]
+position = Vector2(-969, 129)
+
+[node name="CollisionShape2D" parent="Kill Zone" index="0" unique_id=995067269]
+position = Vector2(618.5, 125)
+shape = SubResource("RectangleShape2D_wk15n")
+
+[editable path="Kill Zone"]
