@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vcrvh26nycep"]
+
+[ext_resource type="AudioStream" uid="uid://bip4r71ggw4xf" path="res://Music/sinneschlosen-sinnesloschen-beam-117362.mp3" id="1_fbmny"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=133310345]
+stream = ExtResource("1_fbmny")
+autoplay = true
+parameters/looping = true

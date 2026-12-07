@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://wgysy05ewb0p" path="res://Assets/background1-3.png" id="1_vwg62"]
 [ext_resource type="Texture2D" uid="uid://chft7iyirwgd0" path="res://Assets/tileset-tree-ziyu.png" id="2_qf6rc"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="3_53xsp"]
-[ext_resource type="PackedScene" uid="uid://dcgf5bcp27mpj" path="res://Scenes/player.tscn" id="4_5e78q"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="4_5e78q"]
 [ext_resource type="PackedScene" uid="uid://dxlf6to6c34dx" path="res://Scenes/glowberry.tscn" id="5_l4wr6"]
 [ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="6_qf6rc"]
 
@@ -233,6 +233,7 @@ tile_set = SubResource("TileSet_6ywyc")
 
 [node name="Portal" parent="." unique_id=654815443 instance=ExtResource("3_53xsp")]
 position = Vector2(-428, -130)
+next_scene = "uid://bti4d4bvalern"
 
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("4_5e78q")]
 position = Vector2(80, 649)

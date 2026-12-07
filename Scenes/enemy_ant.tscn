@@ -1,8 +1,47 @@
 [gd_scene format=3 uid="uid://cpq0sh5uw55q7"]
 
-[ext_resource type="Script" uid="uid://ob1b2jbatp14" path="res://Scripts/ant.gd" id="1_be7jx"]
+[ext_resource type="Script" uid="uid://cih4iveiwf1nq" path="res://Scripts/ant.gd" id="1_be7jx"]
 [ext_resource type="Texture2D" uid="uid://bakm13vxpyweq" path="res://Assets/ant enemy1.png" id="1_d8veo"]
 [ext_resource type="Texture2D" uid="uid://h0uqw1ulrgg6" path="res://Assets/ant enemy2.png" id="2_be7jx"]
+[ext_resource type="Texture2D" uid="uid://bon0v2kbly4i5" path="res://Assets/ant enemy defeated.png" id="2_h4krt"]
+[ext_resource type="AudioStream" uid="uid://2re6a3ed3jqx" path="res://SFX/freesound_community-squeal-thing-103111.mp3" id="5_g6xs4"]
+
+[sub_resource type="Animation" id="Animation_g6xs4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0e86s"]
+resource_name = "dead"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5019608), Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 0.5019608), Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 0.5019608), Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 0.5019608), Color(1, 1, 1, 0.2509804), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0a4se"]
+_data = {
+&"RESET": SubResource("Animation_g6xs4"),
+&"dead": SubResource("Animation_0e86s")
+}
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_be7jx"]
 atlas = ExtResource("1_d8veo")
@@ -10,6 +49,14 @@ region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hxglt"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h4krt")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_be7jx")
@@ -34,14 +81,19 @@ animations = [{
 size = Vector2(18, 13)
 
 [node name="Enemy Ant" type="CharacterBody2D" unique_id=1078666030]
-collision_layer = 2
+collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_be7jx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1522160689]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_0a4se")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121237092]
 texture_filter = 1
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_hxglt")
+animation = &"walk"
 
 [node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=1582221528]
 position = Vector2(0, -6.5)
@@ -55,6 +107,11 @@ position = Vector2(0, -6.5)
 
 [node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=494486729]
 shape = SubResource("RectangleShape2D_t8a5r")
+
+[node name="Death SFX" type="AudioStreamPlayer2D" parent="." unique_id=507000188]
+stream = ExtResource("5_g6xs4")
+volume_db = -15.918
+pitch_scale = 1.55
 
 [connection signal="timeout" from="Patrol Pause" to="." method="_on_patrol_pause_timeout"]
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_area_body_entered"]

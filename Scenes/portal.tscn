@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b8265dppoa1e1"]
 
 [ext_resource type="Texture2D" uid="uid://chft7iyirwgd0" path="res://Assets/tileset-tree-ziyu.png" id="1_j20fm"]
-[ext_resource type="Script" uid="uid://bsg4nbf64wevx" path="res://Scenes/portal.gd" id="1_oi2tk"]
+[ext_resource type="Script" uid="uid://bsg4nbf64wevx" path="res://Scripts/portal.gd" id="1_oi2tk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oi2tk"]
 texture = ExtResource("1_j20fm")

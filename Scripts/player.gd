@@ -28,13 +28,13 @@ func _ready():
 	$AnimationPlayer.play("RESET")
 
 func _physics_process(delta):
-	get_input(delta)
+	get_input()
 	apply_gravity(delta)
 	animate()
 	
 	move_and_slide()
 
-func get_input(delta : float):
+func get_input():
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x += direction * speed / acceleration
@@ -54,36 +54,49 @@ func get_input(delta : float):
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		
+
+# Animation handler
 func animate():
+	var direction := Input.get_axis("move_left", "move_right")
 	if !attacking:
-		if velocity.x > 0:
+		if direction == 1:
 			$AnimatedSprite2D.flip_h = false
-		elif velocity.x < 0:
+		elif direction == -1:
 			$AnimatedSprite2D.flip_h = true
 		
 	if is_on_floor() && !attacking:
 		if spinning == true:
 			spinning = false
 			
-		var direction := Input.get_axis("move_left", "move_right")
 		if direction:
 			$AnimatedSprite2D.play("walk")
 		else:
 			$AnimatedSprite2D.play("default")
-		
+
+# Player's main mechanic; both an attack and jump
 func slam():
+	# Keeps attack to one side
 	if $AnimatedSprite2D.flip_h:
 		$"Attack Area".scale.x = -1
 	else:
 		$"Attack Area".scale.x = 1
+	
 	attacking = true
 	$AnimatedSprite2D.play("slam")
-	await get_tree().create_timer(2.0/12.0).timeout
+	play_sound_randomized($"Slam SFX", 0.9, 1.1)
+	await get_tree().create_timer(2.0/18.0).timeout
+	$"Attack Area/Slam Particles".restart()
+	$"Attack Area/Slam Particles".emitting = true
 	$"Attack Area".monitoring = true
-	await get_tree().create_timer(1.0/12.0).timeout
+	await get_tree().create_timer(1.0/18.0).timeout
 	$"Attack Area".monitoring = false
+	
+	# Coyote-frames kind of
+	if velocity.y < 0:
+		velocity.y = 0
+		
 	velocity.y += slam_velocity
+	
 	await $AnimatedSprite2D.animation_finished # Might cause issues
 	$AnimatedSprite2D.play("spin")
 	spinning = true
@@ -92,10 +105,12 @@ func slam():
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body is Enemy:
 		body.die()
-	
+
+# Applies damage and knockback (If applicable) to player
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
 		print("Took damage")
+		$"Hurt SFX".play()
 		hp -= 1
 		if hp <= 0:
 			die()
@@ -108,12 +123,18 @@ func die():
 	set_physics_process(false)
 	await get_tree().create_timer(0.5).timeout
 	get_tree().reload_current_scene()
+# Makes the player invincible for a time
 func i_frames(duration : float = 2.0):
 	is_invincible = true
 	$AnimationPlayer.play("Invincible")
 	await get_tree().create_timer(duration).timeout
 	$AnimationPlayer.play("RESET")
 	is_invincible = false
+
+# Plays a given sound at a randomized pitch
+func play_sound_randomized(sfx : AudioStreamPlayer2D, x : float, y : float):
+	sfx.pitch_scale = randf_range(x, y)
+	sfx.play()
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
