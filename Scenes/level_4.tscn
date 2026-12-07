@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://25qj1s2fby03" path="res://Scenes/npc.tscn" id="9_7huqf"]
 [ext_resource type="PackedScene" uid="uid://c76uocj0mwli4" path="res://Scenes/coin.tscn" id="9_di0d6"]
 [ext_resource type="FontFile" uid="uid://nc6up1augwhm" path="res://Assets/PressStart2P-vaV7.ttf" id="11_di0d6"]
+[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="12_54c2w"]
 
 [node name="Level 4" type="Node2D" unique_id=608321122]
 script = ExtResource("1_wk15n")
@@ -84,3 +85,7 @@ offset_bottom = -15.0
 theme_override_fonts/font = ExtResource("11_di0d6")
 theme_override_font_sizes/font_size = 8
 text = "[E] open chest box"
+
+[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("12_54c2w")]
+position = Vector2(-302, 220.00003)
+scale = Vector2(200.28, 11.08)

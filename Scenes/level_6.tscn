@@ -59,8 +59,9 @@ scale = Vector2(3.624335, 3.624335)
 texture = ExtResource("5_helb0")
 
 [node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("7_rkygx")]
-position = Vector2(1618.0001, 823)
+position = Vector2(1618, 757)
 scale = Vector2(297.39648, 28.173878)
+
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("8_546p8")]
 
 [node name="Player" parent="." unique_id=785818448 instance=ExtResource("2_yb6aw")]
