@@ -113,10 +113,17 @@ func take_damage(enemy : Enemy = null):
 		print("Took damage")
 		$"Hurt SFX".play()
 		hp -= 1
+		if hp <= 0:
+			die()
+			return
 		i_frames()
 		if enemy:
 			velocity.x += 1000.0 * sign(position.x - enemy.position.x)
 
+func die():
+	set_physics_process(false)
+	await get_tree().create_timer(0.5).timeout
+	get_tree().reload_current_scene()
 # Makes the player invincible for a time
 func i_frames(duration : float = 2.0):
 	is_invincible = true
@@ -140,9 +147,14 @@ const GLOW_ENERGY := 1.6
 func eat_glowberry():
 	if glow_tween:
 		glow_tween.kill()
-	glow_tween = create_tween().set_parallel(true)
-	glow_tween.tween_property(glow_light, "energy", GLOW_ENERGY, 0.5)
-	glow_tween.tween_property(sprite, "modulate", Color(1.8, 1.8, 1.4), 0.5)
-	glow_tween.chain().tween_interval(GLOW_DURATION)
-	glow_tween.chain().tween_property(glow_light, "energy", 0.0, 2.0)
-	glow_tween.parallel().tween_property(sprite, "modulate", Color.WHITE, 2.0)
+	# 亮起
+	var t_on = create_tween().set_parallel(true)
+	t_on.tween_property(glow_light, "energy", GLOW_ENERGY, 0.5)
+	t_on.tween_property(sprite, "modulate", Color(1.8, 1.8, 1.4), 0.5)
+	await t_on.finished
+	await get_tree().create_timer(GLOW_DURATION).timeout
+	var t_off = create_tween().set_parallel(true)
+	t_off.tween_property(glow_light, "energy", 0.0, 2.0)
+	t_off.tween_property(sprite, "modulate", Color.WHITE, 2.0)
+
+var glowberry_count := 0
