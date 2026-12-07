@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bakm13vxpyweq" path="res://Assets/ant enemy1.png" id="1_d8veo"]
 [ext_resource type="Texture2D" uid="uid://h0uqw1ulrgg6" path="res://Assets/ant enemy2.png" id="2_be7jx"]
 [ext_resource type="Texture2D" uid="uid://bon0v2kbly4i5" path="res://Assets/ant enemy defeated.png" id="2_h4krt"]
+[ext_resource type="AudioStream" uid="uid://2re6a3ed3jqx" path="res://SFX/freesound_community-squeal-thing-103111.mp3" id="5_g6xs4"]
 
 [sub_resource type="Animation" id="Animation_g6xs4"]
 length = 0.001
@@ -106,6 +107,11 @@ position = Vector2(0, -6.5)
 
 [node name="Attack Collision" type="CollisionShape2D" parent="Attack Area" unique_id=494486729]
 shape = SubResource("RectangleShape2D_t8a5r")
+
+[node name="Death SFX" type="AudioStreamPlayer2D" parent="." unique_id=507000188]
+stream = ExtResource("5_g6xs4")
+volume_db = -15.918
+pitch_scale = 1.55
 
 [connection signal="timeout" from="Patrol Pause" to="." method="_on_patrol_pause_timeout"]
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_area_body_entered"]

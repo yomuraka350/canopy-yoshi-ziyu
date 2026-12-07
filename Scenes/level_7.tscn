@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="3_y0tjj"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="4_3fthp"]
 [ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="5_hewxp"]
+[ext_resource type="Texture2D" uid="uid://1rk3141srban" path="res://Assets/light.png" id="6_ppxtb"]
 
 [node name="Level 7" type="Node2D" unique_id=1358051888]
 
@@ -70,3 +71,13 @@ z_index = -4
 position = Vector2(1738.9999, -835.00006)
 scale = Vector2(3.624335, 3.624335)
 texture = ExtResource("5_hewxp")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=135931070]
+position = Vector2(2663, -2061)
+scale = Vector2(8.2456455, 8.2456455)
+texture = ExtResource("6_ppxtb")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=913960620]
+position = Vector2(924, -1656)
+scale = Vector2(8.2456455, 8.2456455)
+texture = ExtResource("6_ppxtb")

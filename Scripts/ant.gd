@@ -58,6 +58,7 @@ func animate():
 # Plays death animation and deletes self
 func die():
 	print("Enemy died")
+	$"Death SFX".play()
 	dying = true
 	velocity.x = 0
 	
