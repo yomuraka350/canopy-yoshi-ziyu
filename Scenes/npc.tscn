@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://25qj1s2fby03"]
+
+[ext_resource type="Texture2D" uid="uid://bnqnsd2vsnvqk" path="res://Assets/npcSquirrel1.png" id="1_6atyd"]
+[ext_resource type="Script" uid="uid://cunnahme4llb8" path="res://Scenes/npc.gd" id="1_8gudg"]
+[ext_resource type="Texture2D" uid="uid://0hraqi4cy22f" path="res://Assets/npcSquirrel2.png" id="2_2xkex"]
+[ext_resource type="Texture2D" uid="uid://dhbl0iolhsbib" path="res://Assets/npcSquirrel3.png" id="3_8gudg"]
+[ext_resource type="Texture2D" uid="uid://6l4x1h6fkdfw" path="res://Assets/npcSquirrel4.png" id="4_qi7up"]
+[ext_resource type="Texture2D" uid="uid://d1ybmlivi2ft5" path="res://Assets/npcSquirrel5.png" id="5_a6nw3"]
+[ext_resource type="Texture2D" uid="uid://couc4kf6rgf0f" path="res://Assets/npcSquirrel6.png" id="6_b4syp"]
+[ext_resource type="FontFile" uid="uid://nc6up1augwhm" path="res://Assets/PressStart2P-vaV7.ttf" id="8_qi7up"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hxglt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6atyd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2xkex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8gudg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qi7up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_a6nw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b4syp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuycy"]
+size = Vector2(24, 48.000008)
+
+[sub_resource type="Gradient" id="Gradient_f10bm"]
+offsets = PackedFloat32Array(0, 0.55984557, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.55212355, 0.55212355, 0.55212355, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxglt"]
+gradient = SubResource("Gradient_f10bm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="npc" type="Area2D" unique_id=609384575]
+position = Vector2(92, 69)
+script = ExtResource("1_8gudg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991611835]
+position = Vector2(1, -0.9999981)
+scale = Vector2(1.53125, 1.5)
+sprite_frames = SubResource("SpriteFrames_hxglt")
+autoplay = "default"
+frame_progress = 0.40160638
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=154275883]
+position = Vector2(1, -1)
+scale = Vector2(1, 0.99999994)
+shape = SubResource("RectangleShape2D_xuycy")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=999439157]
+color = Color(1, 0.68333334, 0, 1)
+texture = SubResource("GradientTexture2D_hxglt")
+
+[node name="Prompt" type="Label" parent="." unique_id=417026881]
+offset_left = -87.0
+offset_top = -51.0
+offset_right = 189.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("8_qi7up")
+theme_override_font_sizes/font_size = 8
+text = "[E] 2 coins → Glowberry"
