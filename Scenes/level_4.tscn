@@ -5,10 +5,11 @@
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="3_f6i20"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_wi344"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="5_f6i20"]
-[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="6_dvrgg"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk15n"]
-size = Vector2(2531, 398)
+[ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="7_5a8oa"]
+[ext_resource type="PackedScene" uid="uid://b5igxetndq0yu" path="res://Scenes/chestbox.tscn" id="8_3ntyy"]
+[ext_resource type="PackedScene" uid="uid://25qj1s2fby03" path="res://Scenes/npc.tscn" id="9_7huqf"]
+[ext_resource type="PackedScene" uid="uid://c76uocj0mwli4" path="res://Scenes/coin.tscn" id="9_di0d6"]
+[ext_resource type="FontFile" uid="uid://nc6up1augwhm" path="res://Assets/PressStart2P-vaV7.ttf" id="11_di0d6"]
 
 [node name="Level 4" type="Node2D" unique_id=608321122]
 
@@ -57,11 +58,27 @@ texture = ExtResource("1_kdkq3")
 position = Vector2(-1812, -968)
 next_scene = "uid://6qi656npd67s"
 
-[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("6_dvrgg")]
-position = Vector2(-969, 129)
+[node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("7_5a8oa")]
 
-[node name="CollisionShape2D" parent="Kill Zone" index="0" unique_id=995067269]
-position = Vector2(618.5, 125)
-shape = SubResource("RectangleShape2D_wk15n")
+[node name="chestbox" parent="." unique_id=1371315975 instance=ExtResource("8_3ntyy")]
+position = Vector2(-444, -152)
+reward_scene = ExtResource("9_di0d6")
 
-[editable path="Kill Zone"]
+[node name="chestbox2" parent="." unique_id=136421619 instance=ExtResource("8_3ntyy")]
+position = Vector2(-268, -153)
+reward_scene = ExtResource("9_di0d6")
+
+[node name="npc" parent="." unique_id=609384575 instance=ExtResource("9_7huqf")]
+position = Vector2(107, -24)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1272296344]
+color = Color(0, 0.054000035, 0.36, 1)
+
+[node name="Label" type="Label" parent="." unique_id=472348595]
+offset_left = -284.0
+offset_top = -38.0
+offset_right = 4.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("11_di0d6")
+theme_override_font_sizes/font_size = 8
+text = "[E] open chest box"

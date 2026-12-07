@@ -8,6 +8,18 @@ class_name Player
 @export var slam_velocity : float = -400.0
 var hp := 3
 var last_safe_position : Vector2
+signal hp_changed(value)
+signal coins_changed(value)
+
+	set(v):
+		hp = clampi(v, 0, 3)
+		hp_changed.emit(hp)
+
+var coins := 0:
+	set(v):
+		coins = v
+		coins_changed.emit(coins)
+
 var attacking := false
 var spinning := false
 var is_invincible := false
@@ -20,8 +32,7 @@ func _physics_process(delta):
 	get_input()
 	apply_gravity(delta)
 	animate()
-	set_last_safe_position()
-	
+
 	move_and_slide()
 
 func get_input():
@@ -35,12 +46,12 @@ func get_input():
 		elif velocity.x > 0:
 			velocity.x -= speed / acceleration
 			velocity.x = clamp(velocity.x, 0, speed)
-	
+
 	velocity.x = clamp(velocity.x, -speed, speed)
-	
+
 	if Input.is_action_just_pressed("attack") && is_on_floor() && !attacking:
 		slam()
-	
+
 func apply_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -53,11 +64,11 @@ func animate():
 			$AnimatedSprite2D.flip_h = false
 		elif direction == -1:
 			$AnimatedSprite2D.flip_h = true
-		
+
 	if is_on_floor() && !attacking:
 		if spinning == true:
 			spinning = false
-			
+
 		if direction:
 			$AnimatedSprite2D.play("walk")
 		else:
@@ -70,7 +81,7 @@ func slam():
 		$"Attack Area".scale.x = -1
 	else:
 		$"Attack Area".scale.x = 1
-	
+
 	attacking = true
 	$AnimatedSprite2D.play("slam")
 	play_sound_randomized($"Slam SFX", 0.9, 1.1)
@@ -80,19 +91,18 @@ func slam():
 	$"Attack Area".monitoring = true
 	await get_tree().create_timer(1.0/18.0).timeout
 	$"Attack Area".monitoring = false
-	
-	# Coyote-frames, kind of
+
+	# Coyote-frames kind of
 	if velocity.y < 0:
 		velocity.y = 0
-		
+
 	velocity.y += slam_velocity
-	
+
 	await $AnimatedSprite2D.animation_finished # Might cause issues
 	$AnimatedSprite2D.play("spin")
 	spinning = true
 	attacking = false
 
-# Hurts enemy if attack lands
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body is Enemy:
 		body.die()
@@ -119,15 +129,6 @@ func i_frames(duration : float = 2.0):
 func play_sound_randomized(sfx : AudioStreamPlayer2D, x : float, y : float):
 	sfx.pitch_scale = randf_range(x, y)
 	sfx.play()
-
-# Get last known position where player is on ground
-func set_last_safe_position():
-	if is_on_floor():
-		last_safe_position = position
-
-func respawn_safe():
-	position = last_safe_position
-	velocity = Vector2(0, 0)
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
