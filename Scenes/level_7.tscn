@@ -1,17 +1,14 @@
 [gd_scene format=4 uid="uid://cyathid1fkr3u"]
 
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="1_i87cx"]
-[ext_resource type="Script" uid="uid://uga0gxwwht78" path="res://Scenes/level_7.gd" id="1_vpjpy"]
-[ext_resource type="PackedScene" uid="uid://dcgf5bcp27mpj" path="res://Scenes/player.tscn" id="2_i3ob1"]
+[ext_resource type="PackedScene" uid="uid://kdlsubwpwyp4" path="res://Scenes/player.tscn" id="2_i3ob1"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="3_y0tjj"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="4_3fthp"]
 [ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="5_hewxp"]
 [ext_resource type="Texture2D" uid="uid://1rk3141srban" path="res://Assets/light.png" id="6_ppxtb"]
 [ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="7_7e1oo"]
-[ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="8_38lld"]
 
 [node name="Level 7" type="Node2D" unique_id=1358051888]
-script = ExtResource("1_vpjpy")
 
 [node name="Decor" type="TileMapLayer" parent="." unique_id=1165026384]
 tile_map_data = PackedByteArray("AAASAPr/AAAAAAkAAAAaAPf/AAAAAAkAAAAcAPT/AAAAAAkAAAAdAPH/AAAAAAkAAAAoAPH/AAAEAAkAAAAeAPH/AAACAAkAAAAfAPH/AAACAAkAAAAgAPH/AAABAAkAAAAhAPH/AAABAAkAAAAiAPH/AAABAAkAAAAjAPH/AAABAAkAAAAkAPH/AAABAAkAAAAlAPH/AAADAAkAAAAmAPH/AAADAAkAAAAnAPH/AAACAAkAAAAdAPT/AAABAAkAAAAeAPT/AAADAAkAAAAdAPf/AAACAAkAAAAcAPf/AAACAAkAAAAbAPf/AAADAAkAAAAbAPr/AAADAAkAAAAaAPr/AAACAAkAAAAZAPr/AAABAAkAAAAYAPr/AAACAAkAAAAXAPr/AAABAAkAAAAWAPr/AAACAAkAAAAVAPr/AAABAAkAAAAUAPr/AAACAAkAAAATAPr/AAABAAkAAAB2ANv/AAAEAAkAAAB1ANv/AAACAAkAAAB0ANv/AAABAAkAAABzANv/AAADAAkAAAByANv/AAACAAkAAABxANv/AAABAAkAAABwANv/AAABAAkAAABvANv/AAABAAkAAABuANv/AAABAAkAAABtANv/AAABAAkAAABsANv/AAABAAkAAABrANv/AAADAAkAAABqANv/AAAAAAkAAABkAOH/AAAAAAkAAABmAN7/AAAAAAkAAABlAOH/AAADAAkAAABmAOH/AAADAAkAAABnAOH/AAADAAkAAABnAN7/AAADAAkAAABoAN7/AAACAAkAAABpAN7/AAACAAkAAAAUAPn/AAADAAgAAAAcAPb/AAADAAgAAAAnAPD/AAADAAgAAAAhAPD/AAADAAgAAABoAN3/AAADAAgAAABrANr/AAADAAgAAABtANr/AAADAAgAAAB1ANr/AAADAAgAAABzANr/AAADAAgAAABwANr/AAADAAgAAABxANr/AAADAAgAAABaAOP/AAADAAcAAABiAOP/AAADAAcAAAAkAPD/AAADAAcAAAAZAPn/AAADAAcAAAAdAPP/AAADAAcAAAA=")
@@ -69,7 +66,6 @@ patrol_distance = 400.0
 
 [node name="Portal" parent="." unique_id=654815443 instance=ExtResource("4_3fthp")]
 position = Vector2(2160, -1880)
-next_scene = "uid://bqvhcxhk2sfrx"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1819111515]
 z_index = -4
@@ -90,4 +86,3 @@ texture = ExtResource("6_ppxtb")
 [node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("7_7e1oo")]
 position = Vector2(1630, 279.99994)
 scale = Vector2(300, 12.609)
-[node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("8_38lld")]
