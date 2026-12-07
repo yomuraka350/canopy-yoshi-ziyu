@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="4_3fthp"]
 [ext_resource type="Texture2D" uid="uid://cq2fg842um7nu" path="res://Assets/background4-6.png" id="5_hewxp"]
 [ext_resource type="Texture2D" uid="uid://1rk3141srban" path="res://Assets/light.png" id="6_ppxtb"]
+[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="7_7e1oo"]
 [ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="8_38lld"]
 
 [node name="Level 7" type="Node2D" unique_id=1358051888]
@@ -86,4 +87,7 @@ position = Vector2(924, -1656)
 scale = Vector2(8.2456455, 8.2456455)
 texture = ExtResource("6_ppxtb")
 
+[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("7_7e1oo")]
+position = Vector2(1630, 279.99994)
+scale = Vector2(300, 12.609)
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("8_38lld")]
