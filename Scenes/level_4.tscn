@@ -6,10 +6,6 @@
 [ext_resource type="TileSet" uid="uid://plilm3inf1sq" path="res://Assets/nature-tileset.tres" id="3_f6i20"]
 [ext_resource type="PackedScene" uid="uid://cpq0sh5uw55q7" path="res://Scenes/enemy_ant.tscn" id="4_wi344"]
 [ext_resource type="PackedScene" uid="uid://b8265dppoa1e1" path="res://Scenes/portal.tscn" id="5_f6i20"]
-[ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="6_dvrgg"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk15n"]
-size = Vector2(2531, 398)
 [ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="7_5a8oa"]
 [ext_resource type="PackedScene" uid="uid://b5igxetndq0yu" path="res://Scenes/chestbox.tscn" id="8_3ntyy"]
 [ext_resource type="PackedScene" uid="uid://25qj1s2fby03" path="res://Scenes/npc.tscn" id="9_7huqf"]
@@ -64,14 +60,6 @@ texture = ExtResource("1_kdkq3")
 position = Vector2(-1812, -968)
 next_scene = "uid://6qi656npd67s"
 
-[node name="Kill Zone" parent="." unique_id=1414042868 instance=ExtResource("6_dvrgg")]
-position = Vector2(-969, 129)
-
-[node name="CollisionShape2D" parent="Kill Zone" index="0" unique_id=995067269]
-position = Vector2(618.5, 125)
-shape = SubResource("RectangleShape2D_wk15n")
-
-[editable path="Kill Zone"]
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("7_5a8oa")]
 
 [node name="chestbox" parent="." unique_id=1371315975 instance=ExtResource("8_3ntyy")]
