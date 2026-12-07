@@ -46,17 +46,17 @@ func apply_gravity(delta : float):
 
 # Animation handler
 func animate():
+	var direction := Input.get_axis("move_left", "move_right")
 	if !attacking:
-		if velocity.x > 0:
+		if direction == 1:
 			$AnimatedSprite2D.flip_h = false
-		elif velocity.x < 0:
+		elif direction == -1:
 			$AnimatedSprite2D.flip_h = true
 		
 	if is_on_floor() && !attacking:
 		if spinning == true:
 			spinning = false
 			
-		var direction := Input.get_axis("move_left", "move_right")
 		if direction:
 			$AnimatedSprite2D.play("walk")
 		else:
@@ -72,7 +72,10 @@ func slam():
 	
 	attacking = true
 	$AnimatedSprite2D.play("slam")
+	play_sound_randomized($"Slam SFX", 0.9, 1.1)
 	await get_tree().create_timer(2.0/18.0).timeout
+	$"Attack Area/Slam Particles".restart()
+	$"Attack Area/Slam Particles".emitting = true
 	$"Attack Area".monitoring = true
 	await get_tree().create_timer(1.0/18.0).timeout
 	$"Attack Area".monitoring = false
@@ -96,6 +99,7 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 func take_damage(enemy : Enemy = null):
 	if !is_invincible:
 		print("Took damage")
+		$"Hurt SFX".play()
 		hp -= 1
 		i_frames()
 		if enemy:
@@ -108,6 +112,11 @@ func i_frames(duration : float = 2.0):
 	await get_tree().create_timer(duration).timeout
 	$AnimationPlayer.play("RESET")
 	is_invincible = false
+
+# Plays a given sound at a randomized pitch
+func play_sound_randomized(sfx : AudioStreamPlayer2D, x : float, y : float):
+	sfx.pitch_scale = randf_range(x, y)
+	sfx.play()
 
 @onready var glow_light: PointLight2D = $GlowLight
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
