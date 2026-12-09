@@ -29,18 +29,6 @@ tile_set = ExtResource("3_f6i20")
 
 [node name="Enemies" type="Node" parent="." unique_id=1990825110]
 
-[node name="Enemy Ant" parent="Enemies" unique_id=1078666030 instance=ExtResource("4_wi344")]
-position = Vector2(-281, 0)
-patrol_distance = 400.0
-
-[node name="Enemy Ant2" parent="Enemies" unique_id=1559543054 instance=ExtResource("4_wi344")]
-position = Vector2(34, 0)
-patrol_distance = 50.0
-
-[node name="Enemy Ant3" parent="Enemies" unique_id=1053575458 instance=ExtResource("4_wi344")]
-position = Vector2(283, -96)
-speed = 80.0
-
 [node name="Enemy Ant4" parent="Enemies" unique_id=450002892 instance=ExtResource("4_wi344")]
 position = Vector2(-784, -336)
 patrol_distance = 200.0
@@ -68,7 +56,7 @@ position = Vector2(-444, -152)
 reward_scene = ExtResource("9_di0d6")
 
 [node name="chestbox2" parent="." unique_id=136421619 instance=ExtResource("8_3ntyy")]
-position = Vector2(-268, -153)
+position = Vector2(152, -246)
 reward_scene = ExtResource("9_di0d6")
 
 [node name="npc" parent="." unique_id=609384575 instance=ExtResource("9_7huqf")]
