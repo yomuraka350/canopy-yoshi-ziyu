@@ -267,6 +267,7 @@ stream = ExtResource("5_fkybt")
 volume_db = -9.607
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1212885578]
+position = Vector2(0, -7)
 zoom = Vector2(3, 3)
 
 [connection signal="body_entered" from="Attack Area" to="." method="_on_attack_hitbox_body_entered"]

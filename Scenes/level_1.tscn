@@ -242,9 +242,12 @@ position = Vector2(80, 648)
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("6_evi0p")]
 
 [node name="Label" type="Label" parent="." unique_id=1598292836]
-offset_left = 65.0
-offset_top = 593.0
-offset_right = 241.0
-offset_bottom = 616.0
+offset_left = 6.0
+offset_top = 599.0
+offset_right = 294.0
+offset_bottom = 634.0
 theme_override_fonts/font = ExtResource("7_lsmp6")
-text = "[x] jumping"
+theme_override_font_sizes/font_size = 10
+text = "Arrow keys to move
+[x] to jump"
+horizontal_alignment = 1
