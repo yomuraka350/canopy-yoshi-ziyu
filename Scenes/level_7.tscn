@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://1rk3141srban" path="res://Assets/light.png" id="6_ppxtb"]
 [ext_resource type="PackedScene" uid="uid://cc8txgu2qg01" path="res://Scenes/kill_zone.tscn" id="7_7e1oo"]
 [ext_resource type="PackedScene" uid="uid://dewvdx526y3kc" path="res://Scenes/hud.tscn" id="8_38lld"]
+[ext_resource type="AudioStream" uid="uid://dj2aydutl6so0" path="res://SFX/oxidvideos-chirping-birds-ambience-217410.mp3" id="10_nlfqy"]
 
 [node name="Level 7" type="Node2D" unique_id=1358051888]
 script = ExtResource("1_vpjpy")
@@ -92,3 +93,9 @@ position = Vector2(1630, 279.99994)
 scale = Vector2(300, 12.609)
 
 [node name="HUD" parent="." unique_id=2043309740 instance=ExtResource("8_38lld")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=529565201]
+position = Vector2(2688, -1691)
+stream = ExtResource("10_nlfqy")
+autoplay = true
+parameters/looping = true
